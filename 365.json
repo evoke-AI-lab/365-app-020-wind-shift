@@ -1,14 +1,31 @@
 {
-  "slug": "demo",
-  "name": { "zh-HK": "示範 App", "en": "Demo app" },
-  "tagline": { "zh-HK": "輸入一段文字，AI 逐字回應", "en": "Type something and the AI answers as it writes" },
-  "description": { "zh-HK": "365 App 範本的示範頁。", "en": "The demo page of the 365 app template." },
-  "audiences": ["teacher"],
-  "subjects": ["cross"],
-  "levels": ["primary", "secondary"],
-  "usesAi": true,
+  "slug": "wind-shift",
+  "name": {
+    "zh-HK": "哪區先轉風向？",
+    "en": "Which District Felt It First?"
+  },
+  "tagline": {
+    "zh-HK": "遮住站名，你能從風向和氣溫看出先後嗎？",
+    "en": "Can you spot the first shift without seeing the station names?"
+  },
+  "description": {
+    "zh-HK": "逐步揭開天文台同日觀測，標出各站風向轉變的時間。用另一段紀錄檢驗降溫是否一定伴隨轉風。",
+    "en": "Reveal archived station readings, mark sustained turns and test the explanation against a different day of observations."
+  },
+  "audiences": [
+    "teacher",
+    "student"
+  ],
+  "subjects": [
+    "stem"
+  ],
+  "levels": [
+    "primary",
+    "secondary"
+  ],
+  "usesAi": false,
   "licence": "MIT",
-  "repoUrl": "https://github.com/evoke-AI-lab/365-app-template",
-  "author": "StarlingMind",
+  "repoUrl": "https://github.com/evoke-AI-lab/365-app-020-wind-shift",
+  "author": "DD365",
   "screenshots": []
 }
