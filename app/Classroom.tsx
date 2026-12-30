@@ -66,6 +66,6 @@ export function Classroom({ lesson, bodyClass, markup, title, locale, css, scrip
       <button type="button" onClick={() => location.reload()}>{t(locale, 'retry')}</button>
     </div>
     <noscript>{t(locale, 'needsJs')}</noscript>
-    <div ref={root} data-dd365-work="" aria-busy="true" lang="zh-HK" />
+    <div ref={root} data-dd365-work="" aria-busy="true" lang={locale} />
   </>
 }

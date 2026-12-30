@@ -1,34 +1,46 @@
 {
   "slug": "wind-shift",
   "name": {
-    "zh-HK": "哪區先轉風向？",
-    "en": "Which District Felt It First?"
+    "zh-HK": "香港地圖小建築師",
+    "en": "Hong Kong Map Builders"
   },
   "tagline": {
-    "zh-HK": "遮住站名，你能從風向和氣溫看出先後嗎？",
-    "en": "Can you spot the first shift without seeing the station names?"
+    "zh-HK": "建好醫院，救護車便出發。看警車巡街，跟着街坊遊香港。",
+    "en": "Build a hospital and watch an ambulance set off. Follow police patrols and see how people use your city."
   },
   "description": {
-    "zh-HK": "逐步揭開天文台同日觀測，標出各站風向轉變的時間。用另一段紀錄檢驗降溫是否一定伴隨轉風。",
-    "en": "Reveal archived station readings, mark sustained turns and test the explanation against a different day of observations."
+    "zh-HK": "由尖沙咀海旁出發，在香港十八區建起 54 座地標。建好醫院和警署，看救護車接送、警車巡邏和街坊進出各處。你還可以駕駛渡輪、到球場投籃，或安排最多六站的空中遊程。讀圖挑戰可選玩，包括天水圍醫院 0105 和西貢警署 0306。車程和人物活動是遊戲模擬。",
+    "en": "Start on the Tsim Sha Tsui waterfront and build 54 landmarks across all 18 districts. Watch ambulances make pickups, police cars patrol and people visit your buildings. Steer a ferry, shoot hoops or fly a tour of up to six stops. Optional map challenges include Tin Shui Wai Hospital in square 0105 and Sai Kung Police Station in 0306. Traffic and people are simulated."
   },
   "audiences": [
     "teacher",
     "student"
   ],
   "subjects": [
+    "cross",
     "stem"
   ],
   "levels": [
-    "primary",
-    "secondary"
+    "primary"
   ],
   "usesAi": false,
   "licence": "MIT",
   "repoUrl": "https://github.com/evoke-AI-lab/365-app-020-wind-shift",
   "author": "DD365",
   "screenshots": [
-    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-020-wind-shift/main/catalogue/preview.webp"
+    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-020-wind-shift/main/catalogue/preview.webp",
+    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-020-wind-shift/main/catalogue/ambulance.webp",
+    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-020-wind-shift/main/catalogue/patrol.webp",
+    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-020-wind-shift/main/catalogue/city.webp",
+    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-020-wind-shift/main/catalogue/ferry.webp",
+    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-020-wind-shift/main/catalogue/court.webp",
+    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-020-wind-shift/main/catalogue/night-trip.webp",
+    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-020-wind-shift/main/catalogue/hospital-0105.webp",
+    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-020-wind-shift/main/catalogue/police-0306.webp"
   ],
-  "icon": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-020-wind-shift/main/catalogue/icon.png"
+  "icon": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-020-wind-shift/main/catalogue/icon.png",
+  "languages": [
+    "zh",
+    "en"
+  ]
 }

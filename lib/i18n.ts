@@ -3,12 +3,8 @@
 export type Locale = 'zh-HK' | 'en'
 
 const zhHK = {
+  loading: '正在準備課堂材料…', loadFailed: '未能載入課堂材料，請檢查連線。', retry: '重新載入', needsJs: '請啟用 JavaScript 再試。',
   back: '返回 {brand}',
-  loading: '正在準備課堂材料…',
-  needsJs: '請啟用 JavaScript，再重新載入。',
-  loadFailed: '課堂材料未能載入。請檢查連線或重新由入口網站開啟。',
-  retry: '重新載入',
-  starter: '這是開發範本。請先完成實際活動及測試，再加入課堂目錄。',
   credit: 'AI 額度 剩 {percent}%',
   source: '在 GitHub 查看原始碼',
   newTab: '（在新分頁開啟）',
@@ -16,15 +12,19 @@ const zhHK = {
   send: '傳送',
   stop: '停止',
   answer: '回應',
-  creditExhausted: '免費額度已用完',
+  aiCheck: 'AI 可能會出錯，使用前請先核對。',
+  noCredit: '你現在沒有可用的 AI 額度',
+  creditPage: '查看你的額度和原因',
   copyApp: '你可以在 GitHub 複製這個 App，用自己的 AI 服務（網址、金鑰和模型）執行。',
   aiPaused: 'AI 暫時停用',
-  aiPausedWhy: '本網站這個月的免費 AI 預算已經用完，下個月會恢復。',
+  aiPausedWhy: '本網站這個月的 AI 預算已經用完，下個月會恢復。',
+  aiOff: '這裏尚未開通 AI。',
+  answerUnusable: 'AI 的回應不完整或不合用，請再試一次。',
   rateLimited: '太頻密，請稍後再試',
   usageUnavailable: '用量服務暫時未能使用，請稍後再試。',
   accountInactive: '這個帳戶已停用。',
   reload: '登入已過期，請重新載入頁面。',
-  invalidPrompt: '請輸入 1 至 4000 字。',
+  checkInput: '請檢查你輸入的內容：可能沒有填寫，或者太長。',
   error: '出現問題，請再試一次。',
   openFrom: '請由 {brand} 進入',
   openLink: '前往 {brand} 打開這個 App',
@@ -34,12 +34,8 @@ const zhHK = {
 export type Key = keyof typeof zhHK
 
 const en: Record<Key, string> = {
+  loading: 'Preparing the activity…', loadFailed: 'Check the connection and try again.', retry: 'Reload', needsJs: 'Enable JavaScript and try again.',
   back: 'Back to {brand}',
-  loading: 'Preparing the activity…',
-  needsJs: 'Enable JavaScript and reload the page.',
-  loadFailed: 'Could not load the activity. Check the connection or reopen it from the portal.',
-  retry: 'Reload',
-  starter: 'Development starter. Complete and test the activity before adding it to a class catalogue.',
   credit: 'AI credit {percent}% left',
   source: 'View the source on GitHub',
   newTab: ' (opens in a new tab)',
@@ -47,15 +43,19 @@ const en: Record<Key, string> = {
   send: 'Send',
   stop: 'Stop',
   answer: 'Answer',
-  creditExhausted: 'Your free AI credit is used up',
+  aiCheck: 'AI can be wrong. Check the answer before you use it.',
+  noCredit: 'You have no AI credit to use at the moment',
+  creditPage: 'See your credit, and why',
   copyApp: 'You can copy this app from GitHub and run it with your own AI service (its address, key and model).',
   aiPaused: 'AI is paused for now',
-  aiPausedWhy: 'This site\'s free AI budget for this month is used up; it comes back next month.',
+  aiPausedWhy: 'This site\'s AI budget for this month is used up; it comes back next month.',
+  aiOff: 'AI is not switched on here yet.',
+  answerUnusable: 'The AI\'s answer was incomplete or could not be used. Please try again.',
   rateLimited: 'Too many requests. Please try again shortly.',
   usageUnavailable: 'The usage service is not available at the moment. Please try again shortly.',
   accountInactive: 'This account is not active.',
   reload: 'Your session has expired. Please reload the page.',
-  invalidPrompt: 'Please type between 1 and 4000 characters.',
+  checkInput: 'Please check what you entered: something is missing or too long.',
   error: 'Something went wrong. Please try again.',
   openFrom: 'Please open this app from {brand}',
   openLink: 'Open this app from {brand}',
@@ -78,589 +78,77 @@ export function t(locale: Locale, key: Key, values: Record<string, string> = {})
   return messages[locale][key].replace(/\{(\w+)\}/g, (m, name: string) => values[name] ?? m)
 }
 
-// Classroom interface. Question data is in the activity folder.
-export const classroomTexts: Record<string,Record<Locale,string>> = {
-  "k66e559ab12b0": {
-    "zh-HK": "關閉",
-    "en": "Close"
-  },
-  "kdbf2f1a0fb32": {
-    "zh-HK": "已建立工作檔，可在本作品重新開啟。",
-    "en": "Open the saved file here to resume."
-  },
-  "k5902114c52bf": {
-    "zh-HK": "載入工作檔",
-    "en": "Open project"
-  },
-  "k636f4f38bd61": {
-    "zh-HK": "載入後會取代目前的進度。如要保留，請先下載原有工作檔。",
-    "en": "Opening this file replaces this session. Save your current work first if you want to keep it."
-  },
-  "k97dd8d6de73f": {
-    "zh-HK": "先儲存",
-    "en": "Save first"
-  },
-  "k1800e4dbf3b7": {
-    "zh-HK": "取消",
-    "en": "Cancel"
-  },
-  "k454e67ce328c": {
-    "zh-HK": "載入",
-    "en": "Open"
-  },
-  "k4caa36f5d05c": {
-    "zh-HK": "已載入工作檔。",
-    "en": "Project opened."
-  },
-  "kdf10c5d6c7b4": {
-    "zh-HK": "這份檔案不適用。請選擇本作品匯出的工作檔。",
-    "en": "Choose a valid file previously saved from this activity."
-  },
-  "kc65c933569a5": {
-    "zh-HK": "作品與顯示",
-    "en": "Work and display"
-  },
-  "k559de1991d13": {
-    "zh-HK": "匯出圖卡",
-    "en": "Export a card"
-  },
-  "k89fa1b6c7de2": {
-    "zh-HK": "下載工作檔",
-    "en": "Save project"
-  },
-  "kade0b2af36a6": {
-    "zh-HK": "開啟工作檔",
-    "en": "Open project"
-  },
-  "k9901af49ec96": {
-    "zh-HK": "教師手記與資料來源",
-    "en": "Teaching notes and sources"
-  },
-  "k8ab674115cc3": {
-    "zh-HK": "退出全螢幕",
-    "en": "Exit full screen"
-  },
-  "kf46fc0c3957d": {
-    "zh-HK": "全螢幕",
-    "en": "Full screen"
-  },
-  "kf5acf9a9eed1": {
-    "zh-HK": "重新開始",
-    "en": "Start over"
-  },
-  "ka09f973fdea4": {
-    "zh-HK": "活動內容只在這一頁處理。離開前請另存工作檔，在共用裝置上使用後請關閉分頁。",
-    "en": "All activity data stays on this page. Save before leaving. Close the tab on a shared device."
-  },
-  "k8f3710caaef7": {
-    "zh-HK": "教師手記",
-    "en": "Teaching notes"
-  },
-  "k1017c63cd0b2": {
-    "zh-HK": "資料來源",
-    "en": "References"
-  },
-  "kfede16efe167": {
-    "zh-HK": "作品圖卡",
-    "en": "Your card"
-  },
-  "k46f9544fda95": {
-    "zh-HK": "下載圖卡",
-    "en": "Save PNG"
-  },
-  "k62ad7f590e2b": {
-    "zh-HK": "列印",
-    "en": "Print"
-  },
-  "k52e42641d4e4": {
-    "zh-HK": "分享",
-    "en": "Share"
-  },
-  "k1ab23415058a": {
-    "zh-HK": "工作檔",
-    "en": "Project"
-  },
-  "kf380772ecfb4": {
-    "zh-HK": "分享前請核對畫面及文字，避免包含個人資料。",
-    "en": "Check the picture and text for personal details before sharing."
-  },
-  "kab10523f10ed": {
-    "zh-HK": "可先下載，再傳送圖卡。",
-    "en": "Download the card to share it."
-  },
-  "kfd22e67bd4fb": {
-    "zh-HK": "暫時未能匯出，請再試一次。",
-    "en": "Could not export. Please try again."
-  },
-  "kef8921a9b938": {
-    "zh-HK": "教師手記",
-    "en": "Notes"
-  },
-  "kabe77e262114": {
-    "zh-HK": "活動",
-    "en": "Activities"
-  },
-  "k003afa5c8d12": {
-    "zh-HK": "匯出",
-    "en": "Export"
-  },
-  "kdc927c5c41c8": {
-    "zh-HK": "更多選項",
-    "en": "More"
-  },
-  "k8955ba2df942": {
-    "zh-HK": "此裝置未能切換全螢幕。",
-    "en": "Full screen is unavailable."
-  },
-  "ke9a6c94317f8": {
-    "zh-HK": "重新開始？",
-    "en": "Start over?"
-  },
-  "kfe2b2612ed6d": {
-    "zh-HK": "這次活動的紀錄將會清除。",
-    "en": "This clears the current activity."
-  },
-  "kc5a7f89296f4": {
-    "zh-HK": "1 月 ",
-    "en": "Jan "
-  },
-  "kb240ed61fc51": {
-    "zh-HK": " 日",
-    "en": ""
-  },
-  "kb85bb61f48a6": {
-    "zh-HK": "翌日 ",
-    "en": "+1d "
-  },
-  "kfef9448367b6": {
-    "zh-HK": "沒有確認",
-    "en": "None confirmed"
-  },
-  "kc5f759b40597": {
-    "zh-HK": "基準不足",
-    "en": "No baseline"
-  },
-  "kf1a1d156d0b2": {
-    "zh-HK": "未標記",
-    "en": "Unmarked"
-  },
-  "k6c768e832132": {
-    "zh-HK": "未確認轉風",
-    "en": "No turn confirmed"
-  },
-  "k9bbe67ddad00": {
-    "zh-HK": "同時出現",
-    "en": "Tie"
-  },
-  "ka762973f65fa": {
-    "zh-HK": "沒有預測",
-    "en": "No prediction"
-  },
-  "k84c5244c9869": {
-    "zh-HK": "氣溫",
-    "en": "Temp"
-  },
-  "k032d5068a263": {
-    "zh-HK": "自選",
-    "en": "Custom"
-  },
-  "kb63348d2cec2": {
-    "zh-HK": " 日",
-    "en": " Jan"
-  },
-  "ke48fec30f445": {
-    "zh-HK": "首三次風速均須達每小時 5 公里，並有至少兩次風向相同，才有基準。其後連續三次須達同一風速門檻、各偏離基準至少 90°，而三者相差不超過 45°。記下第一個讀數的時間。",
-    "en": "All first three speeds must reach 5 km/h and at least two directions must match. After that, find three consecutive readings at or above 5 km/h, all at least 90° from the baseline and within 45° of one another. Mark the first time."
-  },
-  "kc70f4465b39b": {
-    "zh-HK": "香港　／　2026 年 1 月歷史觀測",
-    "en": "Hong Kong  /  January 2026 archive"
-  },
-  "kac333e2e3fc1": {
-    "zh-HK": "觀測時段",
-    "en": "Window"
-  },
-  "k6da2d3eecc4f": {
-    "zh-HK": "自選時段和測站",
-    "en": "Choose a time and stations"
-  },
-  "k16eb2491f610": {
-    "zh-HK": "自行出題",
-    "en": "Build a case"
-  },
-  "k15e1473df9c3": {
-    "zh-HK": "在 2026 年 1 月選擇四小時，三站均採用同一香港時間。更換自選題會取代其作答紀錄。",
-    "en": "Choose four hours in January 2026. All three stations use Hong Kong time. A new custom case replaces your previous custom answers."
-  },
-  "k7942943a0988": {
-    "zh-HK": "一月",
-    "en": "January"
-  },
-  "kbbc339a11e02": {
-    "zh-HK": "開始時間",
-    "en": "Start"
-  },
-  "k12f42d728e24": {
-    "zh-HK": "開啟自選題",
-    "en": "Open custom case"
-  },
-  "kfb14ee06372e": {
-    "zh-HK": "保留原資料的缺測、靜風及方向不定紀錄。部分組合可能無法判定先後。",
-    "en": "Gaps, calm and variable winds are retained. Some selections cannot be ranked."
-  },
-  "kaed8f4898728": {
-    "zh-HK": "測站 ",
-    "en": "Station "
-  },
-  "k325daed14f0d": {
-    "zh-HK": "最先確認",
-    "en": "First confirmed"
-  },
-  "kf579ebdb5149": {
-    "zh-HK": "證據",
-    "en": "Evidence"
-  },
-  "kbae4b5cde010": {
-    "zh-HK": "我的預測",
-    "en": "My prediction"
-  },
-  "k273e48f074d0": {
-    "zh-HK": "找出轉風時間",
-    "en": "Find the turns"
-  },
-  "k78688ec7883d": {
-    "zh-HK": "預測哪站最先轉風",
-    "en": "Predict the first station"
-  },
-  "kdcfce2d4d85a": {
-    "zh-HK": "判讀規則",
-    "en": "Rule"
-  },
-  "kb986f5021bdd": {
-    "zh-HK": "沒有",
-    "en": "None"
-  },
-  "kf33ccbea2ab8": {
-    "zh-HK": "可以先作預測，再播放四小時紀錄。",
-    "en": "Make a prediction before playing four hours of observations."
-  },
-  "k4a5e09cbb2a9": {
-    "zh-HK": "哪一站最先轉風？",
-    "en": "Which station turns first?"
-  },
-  "ka880fdbf64fa": {
-    "zh-HK": "香港地形及三個測站的風向，對應讀數列於測站面板。",
-    "en": "Hong Kong terrain with wind arrows at three stations. See readings in the station panel."
-  },
-  "k1785714d86d5": {
-    "zh-HK": "箭嘴指向風吹往的方向",
-    "en": "Arrows point downwind"
-  },
-  "ka2d37a9a5eca": {
-    "zh-HK": "每格 10 分鐘",
-    "en": "10 min / step"
-  },
-  "k131a6179335e": {
-    "zh-HK": "前十分鐘",
-    "en": "Back ten minutes"
-  },
-  "k5f3bc03224f1": {
-    "zh-HK": "播放",
-    "en": "Play"
-  },
-  "k21a2feb1da08": {
-    "zh-HK": "後十分鐘",
-    "en": "Ahead ten minutes"
-  },
-  "k58f74e2f5136": {
-    "zh-HK": "移動觀測時間",
-    "en": "Observation time"
-  },
-  "k089d37108e30": {
-    "zh-HK": "測站讀數",
-    "en": "Station readings"
-  },
-  "ka9b37afbfb5e": {
-    "zh-HK": "隱藏站名",
-    "en": "Hide names"
-  },
-  "k72724229faf2": {
-    "zh-HK": "顯示站名",
-    "en": "Show names"
-  },
-  "k0a9f92c42a50": {
-    "zh-HK": "風向名稱指風的來向。北風從北面吹向南面。",
-    "en": "Wind names describe the source. A north wind blows south."
-  },
-  "k7220e1efa209": {
-    "zh-HK": "氣溫與風向",
-    "en": "Temperature and wind"
-  },
-  "k3d8474370e65": {
-    "zh-HK": "已播放的氣溫與風向時序",
-    "en": "Temperature and wind revealed so far"
-  },
-  "k74818c4cff16": {
-    "zh-HK": "歷史資料，只供教學。",
-    "en": "Historical observations for classroom use."
-  },
-  "k298d4316a7ee": {
-    "zh-HK": "判讀吻合。",
-    "en": "Your reading agrees."
-  },
-  "k8df9f325384d": {
-    "zh-HK": "首三次讀數未能建立基準。",
-    "en": "The initial readings cannot establish a reference."
-  },
-  "kbeeab61114ba": {
-    "zh-HK": "比較這三次連續讀數。",
-    "en": "Compare the three highlighted readings."
-  },
-  "kddde47a4597c": {
-    "zh-HK": "這三次中有弱風、不定、靜風或缺測，不能連起來。",
-    "en": "A weak, variable, calm or missing value breaks this run."
-  },
-  "k075d2c6bb406": {
-    "zh-HK": "其中至少一次與基準相差不足 90°。",
-    "en": "At least one reading is less than 90° from the baseline."
-  },
-  "kefb4f7b8994b": {
-    "zh-HK": "三次風向之間相差超過 45°。",
-    "en": "The three directions are over 45° apart."
-  },
-  "k38e5f5f6017f": {
-    "zh-HK": "這組符合條件，但較早已有一組。",
-    "en": "This qualifies, but an earlier run also qualifies."
-  },
-  "kb25149ea416a": {
-    "zh-HK": "基準",
-    "en": "Reference"
-  },
-  "k71d039ee48de": {
-    "zh-HK": "最先三次的風向與風速",
-    "en": "First three observations"
-  },
-  "k23049c0c3fb6": {
-    "zh-HK": "從選定時間起的三次讀數",
-    "en": "Three observations from this time"
-  },
-  "k77445b477818": {
-    "zh-HK": "第一組符合規則的起點",
-    "en": "Start of the first qualifying run"
-  },
-  "k5ba53c4cec7c": {
-    "zh-HK": "選擇時間或結論",
-    "en": "Choose a time or result"
-  },
-  "kf082e2c59499": {
-    "zh-HK": "溫差比較基準三次及轉風三次的平均氣溫。",
-    "en": "Temperature change compares the two three-sample means."
-  },
-  "kb4ac09fa0f82": {
-    "zh-HK": "下一站",
-    "en": "Next station"
-  },
-  "k4faa96e8e146": {
-    "zh-HK": "重新判讀",
-    "en": "Try again"
-  },
-  "k56562f9ecfa9": {
-    "zh-HK": "核對三站",
-    "en": "Check all"
-  },
-  "k85612ad445ac": {
-    "zh-HK": "換一天對照",
-    "en": "Compare another day"
-  },
-  "k582cf6f74d60": {
-    "zh-HK": "連續三次，從哪一刻開始？",
-    "en": "When does a three-reading turn begin?"
-  },
-  "kc4926f72e003": {
-    "zh-HK": "按下方箭嘴或曲線選取起點",
-    "en": "Tap any arrow or line to mark the start"
-  },
-  "k4a4d446e891c": {
-    "zh-HK": "綠色為核對結果",
-    "en": "Green = confirmed"
-  },
-  "kb0de055852b9": {
-    "zh-HK": "氣溫、風向與判讀位置。可在時間選單選擇。",
-    "en": "Temperature, wind and proposed turn. Choose a time from the list."
-  },
-  "k4fd73c9d25a0": {
-    "zh-HK": "預測",
-    "en": "Prediction"
-  },
-  "k5c546209603b": {
-    "zh-HK": "按規則判讀",
-    "en": "Result"
-  },
-  "k9393410c4588": {
-    "zh-HK": "課堂判讀規則",
-    "en": "Classroom rule"
-  },
-  "kb49c692f4205": {
-    "zh-HK": "圓點表示弱風、風向不定、靜風或缺測，判讀時會中斷計算。可回到觀測回放查看數值。",
-    "en": "Dots break a run. Return to playback for weak, variable, calm or missing readings."
-  },
-  "kb90c97ec329b": {
-    "zh-HK": "最先",
-    "en": "First"
-  },
-  "k59c9c6594aec": {
-    "zh-HK": "測站",
-    "en": "Station"
-  },
-  "kd72639d8e623": {
-    "zh-HK": "轉風時間",
-    "en": "Turn"
-  },
-  "k542712678f8f": {
-    "zh-HK": "溫差",
-    "en": "Change"
-  },
-  "k935ff71b2265": {
-    "zh-HK": "各站的溫差圖",
-    "en": "Temperature change by station"
-  },
-  "k1f41b0beb0e8": {
-    "zh-HK": "轉風時一定會降溫嗎？",
-    "en": "Does turning wind always mean cooling?"
-  },
-  "k0132dde29c60": {
-    "zh-HK": "對照時段",
-    "en": "Compare with"
-  },
-  "kdc8b1455c690": {
-    "zh-HK": "交換時段",
-    "en": "Swap"
-  },
-  "ke1dc5e77fd43": {
-    "zh-HK": "找一個反例",
-    "en": "Find a counterexample"
-  },
-  "kcdf16c186e55": {
-    "zh-HK": "溫差是轉風三次讀數的平均氣溫，減去最初三次的平均氣溫。沒有足夠資料時顯示橫線。",
-    "en": "Change is the mean temperature at the three turn readings minus the mean at the first three readings. A dash means no comparison is possible."
-  },
-  "k60f84ad2656b": {
-    "zh-HK": "同時出現不代表存在因果關係。地形、日照和其他因素也可能影響氣溫。",
-    "en": "Timing alone cannot establish causation. Terrain, sunshine and other factors can also matter."
-  },
-  "kd4f6c13bf64c": {
-    "zh-HK": "哪一天、哪一站的紀錄最能支持你的說法？",
-    "en": "Which date and station best support your conclusion?"
-  },
-  "kefbda5978db3": {
-    "zh-HK": "比較兩個時段，列出站名、時間和溫差。",
-    "en": "Use the station, time and temperature change in two windows."
-  },
-  "k58463b79e65e": {
-    "zh-HK": "匯出兩段觀測紀錄",
-    "en": "Export both observations"
-  },
-  "k9019de5d4611": {
-    "zh-HK": "暫停",
-    "en": "Pause"
-  },
-  "k52cab01d5c50": {
-    "zh-HK": "最高陣風 ",
-    "en": "Gust "
-  },
-  "k69657e86803e": {
-    "zh-HK": "這次讀數不作轉風判讀。",
-    "en": "Excluded from turn detection."
-  },
-  "k395739fe49ac": {
-    "zh-HK": "首三次建立基準，最後兩次之後的讀數不足。",
-    "en": "Reserve the first three as reference. The last two cannot start a triple."
-  },
-  "kc3e71750f7ff": {
-    "zh-HK": "比較同一時段不同地點的觀測，以一致條件判斷先後，再找一個反例。適合高小科學、初中地理及數據探究。",
-    "en": "Use one rule to compare observations from several stations, then look for a counterexample. For upper primary science, lower secondary geography and data inquiry."
-  },
-  "k33c0fcfe4d9b": {
-    "zh-HK": "先預測 · 2 分鐘",
-    "en": "Predict · 2 min"
-  },
-  "k1c957f8fe492": {
-    "zh-HK": "按站點或讀數切換。先不看站名，用 A、B、C 預測哪站最先轉風。播放後可揭開站名。箭嘴指風吹往的方向，文字是來向。",
-    "en": "Select a station. Predict using A, B and C before showing the names. Arrows show where air goes. The written direction is where it comes from."
-  },
-  "k94bbc5d2f153": {
-    "zh-HK": "找三次讀數 · 6 分鐘",
-    "en": "Find three readings · 6 min"
-  },
-  "k0ade5dbc1444": {
-    "zh-HK": "找反例 · 5 分鐘",
-    "en": "Compare cases · 5 min"
-  },
-  "kad947de05431": {
-    "zh-HK": "比較第 01 和 02 段的溫差，再比較第 02 和 03 段的相同三個站。試試第 04 段的同時轉風，以及第 06 段的缺測。",
-    "en": "Contrast windows 01 and 02, then compare the same three stations in 02 and 03. Look for a tie in 04 and gaps in 06."
-  },
-  "kc3d27a702aa5": {
-    "zh-HK": "這是自訂課堂規則，並非天文台的氣象判定。沒有確認可能是未有足夠連續讀數。風向和風速為十分鐘平均值，氣溫為同一時間的一分鐘平均值。地形僅供定位，箭嘴及短線只代表測站讀數。請勿用作即時天氣或安全決定。",
-    "en": "This is a classroom rule. It is not an HKO meteorological classification. An unconfirmed event can reflect incomplete observations. Wind is a ten-minute mean. Temperature is a one-minute mean at the same time. Only station observations are shown. Not for current weather or safety decisions."
-  },
-  "kbf04c099cc26": {
-    "zh-HK": "按觀測時刻配對。保留缺測。原始資料的知識產權屬政府所有。",
-    "en": "Matched by observation time. Gaps retained. Original data rights held by Government."
-  },
-  "k91aae33140be": {
-    "zh-HK": "我的判讀 ",
-    "en": "My mark "
-  },
-  "k1375ffaa7d49": {
-    "zh-HK": "按規則 ",
-    "en": "Rule "
-  },
-  "k53795762b350": {
-    "zh-HK": "轉風和氣溫",
-    "en": "Turning wind and temperature"
-  },
-  "k2f7f5e74235c": {
-    "zh-HK": "預測 ",
-    "en": "Prediction "
-  },
-  "kb3321e7f52d7": {
-    "zh-HK": "箭嘴指風吹往的方向",
-    "en": "Arrows point downwind"
-  },
-  "k90b2d10bc1a5": {
-    "zh-HK": "溫差為轉風三次的平均氣溫減去首三次的平均氣溫。缺測不作推算。",
-    "en": "Temperature change compares the two groups of three. Missing values not inferred."
-  },
-  "ke5644e5efb47": {
-    "zh-HK": "課堂判讀，僅供研究歷史觀測。符號只代表測站位置。",
-    "en": "Classroom rule for archived station observations only."
-  },
-  "k730cf41f7e72": {
-    "zh-HK": "觀測回放",
-    "en": "Playback"
-  },
-  "k979cb1904aef": {
-    "zh-HK": "轉風判讀",
-    "en": "Find turns"
-  },
-  "k749467b5a5dd": {
-    "zh-HK": "兩日對照",
-    "en": "Compare"
-  },
-  "ka3901d54d0c4": {
-    "zh-HK": "最後一段可從 1 月 31 日 19:50 開始。",
-    "en": "The last window starts at 19:50 on 31 January."
-  },
-  "kf97821e85df2": {
-    "zh-HK": "請選擇三個不同測站。",
-    "en": "Select three different stations."
-  }
-}
-
 // The two languages of the shared desk and the authored task prompts.
 export const dd365Texts = {
   'zh-HK': {
+    leadIn: '課堂安排',
+    clarify: '學生卡住時',
+    exitCheck: '離堂前',
+    planExtra: '按時長帶領、追問及評估',
+    overlayTrial: '開啟疊圖實驗',
+    notebookName: '我的練習',
+    bookName: '插圖冊',
+    practiceHint: '插圖冊與練習答案分開儲存。核對和解析不會傳給老師。',
+    numberScope: '派題會帶入這組數值。筆畫、練習和答案不會傳送。',
+    customActivity: '按題目所示的數值推算，只改一項數值再比較。',
+    storyName: '紙偶故事',
+    filmName: '剪接室電影',
+    storySeparate: '故事和電影分開儲存。請返回相應的片場開啟作品。',
+    alsoOpen: '還有另一份作品未儲存',
+    evidenceFull: '證據欄空間不足。請先縮短原有文字。',
+    useReading: '帶入這次觀察',
+    quick: '回答',
+    lab: '探究',
+    labTitle: '我的探究',
+    lessonPlan: '教師教案',
+    planPrint: '預覽及下載教案',
+    coaching: '帶領方法',
+    tryLocal: '另開學生頁試做',
+    openPrompt: '回到題目',
+    drafts: '尚未儲存的回答',
+    myTask: '老師的題目',
+    otherStep: '切換題目',
+    optional: '選填',
+    moreEvidence: '補充做法和證據',
+    returnFile: '請經老師指定的渠道交回這份 PDF。',
+    checkProject: '請到「下載項目」查看最新的作品檔。若已取消，請重新儲存。',
+    checkResponse: '請先在「下載項目」找到這份功課 PDF。取消了下載？請再試一次。',
+    confirmed: '已找到作品檔',
+    confirmPdf: '已找到這份 PDF',
+    stillWorking: '尚未儲存',
+    checked: '已確認保留這個版本。',
+    returnNotice: '請將這份 PDF 交給老師。',
+    noAuto: '離開前請儲存進度。下次按「開啟舊作」選取作品檔。',
+    privateReturn: '只會下載這一題的回答。其他題目的草稿保留在本頁。',
+    startHere: '開始試驗',
+    labWrite: '記下發現',
+    typeGame: '遊戲',
+    typeStudio: '創作實驗',
+    typeTool: '學習工具',
+    typeLab: '探究實驗室',
+    caseLabel: '題號',
+    answersOnly: '作品和功課分開儲存。',
+    checkEdit: '這份回答有新改動，請重新下載。',
+    again: '稍後確認',
+    reviewOnly: '這份功課只供閱讀比較。',
+    privateSave: '作品檔留給自己，下次可在這裏繼續。',
+    pendingHint: '尚有未儲存的內容。離開前請保留最新版本。',
+    typedTask: '以下是舊作的題目，活動畫面維持不變。',
+    outOfStep: '另一個題目',
+    legacyPrompt: '舊作沒有題目。開啟後請核對目前題目。',
+    assignmentNote: '學生頁會固定顯示這一步。投影轉頁不會替學生更改功課。',
+    previewTitle: '列印預覽',
+    printBack: '返回',
+    saveHTML: '下載 HTML',
+    noPrint: '未能開啟列印視窗。請直接下載 PDF。',
+    printHint: '可直接下載圖像版 PDF。如需選取文字，請下載 HTML 或使用系統列印。',
+    systemPrint: '系統列印',
+    savePDF: '下載 PDF',
+    pdfError: '未能建立 PDF。請下載 HTML，以瀏覽器開啟後列印。',
+    moveHere: '轉至本頁',
+    moveHint: '將投影移至本頁，保留步驟、計時及筆畫。',
+    circleTopic: '預設課題 · 圓與直線（弦長）',
+    presetScope: '按目前題號的原始設定派題。自訂數值、筆畫和學生答案會留在本頁。',
     graphics: '繪圖方式',
     flat: '另開輕量版',
     depth: '另開立體版',
@@ -684,7 +172,7 @@ export const dd365Texts = {
     disabled: '目前沒有可以復原的步驟。',
     original: '原有工具',
     files: '檔案',
-    desk: '教學',
+    desk: '教師備課',
     close: '關閉',
     return: '返回活動',
     done: '完成',
@@ -693,9 +181,9 @@ export const dd365Texts = {
     frameOnly: '課堂工具已切換為繁體中文，原有教材保留原文。',
     fullLang: '已切換至繁體中文。',
     room: '教師桌',
-    plan: '備課',
+    plan: '教案',
     send: '派題',
-    review: '看回應',
+    review: '看功課',
     team1: '個人',
     team2: '二人一組',
     team3: '小組',
@@ -729,7 +217,7 @@ export const dd365Texts = {
     question: '本節問題',
     penHint: '在題目上畫線，或點選起點和終點。切換步驟後可返回查看。',
     presentHint: '投影只顯示預設題目和課堂筆畫。請在返回教學頁前停止分享螢幕。',
-    blocked: '視窗未能開啟。請選「在本頁投影」。',
+    blocked: '視窗未能開啟。請選「投影題目」在本頁投影。',
     onPage: '結束後返回本頁活動。',
     showWork: '示範目前作品',
     showWorkHint: '這會顯示作品現有內容。請先檢查姓名、相片和答案。',
@@ -737,63 +225,67 @@ export const dd365Texts = {
     more: '教學提示與資料',
     expected: '學習成果',
     check: '課前留意',
-    choose: '選擇開場步驟',
-    handout: '下載任務紙',
-    print: '列印或另存 PDF',
+    choose: '指定學生步驟',
+    handout: '另存網頁版任務紙',
+    print: '預覽任務紙與 PDF',
     assignBody: '學生開啟後會看見所選步驟，然後進入相同的活動示例。',
     link: '複製題目連結',
     qr: '學生題目二維碼',
-    noLink: '這個版本只在本機使用。請投影題目或下載任務紙交給學生。',
-    noState: '連結只包含預設步驟，不會傳送目前作品、姓名或答案。學生仍須有權使用學校入口。',
+    noLink: '本機版可另開學生頁試做，或下載任務紙。其他裝置請使用學校入口。',
+    noState: '只分享活動、題號和步驟。學生不會看到這裏的作品或回答。',
     copied: '已複製題目連結。',
     selectLink: '請複製已選取的網址。',
     openTask: '開始活動',
     safety: '不含作答資料',
-    taskHint: '活動後，在「檔案」開啟「學習卡」，寫下自己的發現。',
-    filesTitle: '作品與學習卡',
-    work: '目前作品',
-    continue: '繼續編輯',
-    save: '下載工作檔',
-    open: '開啟工作檔',
-    solo: '課堂紀錄',
-    card: '學習卡',
-    cardHint: '寫下觀察，下載後交給老師。',
-    fileHint: '工作檔和學習卡用途不同。離開前請另存所需檔案。',
-    noFile: '目前畫面可另存學習卡。',
-    tip: '只保留在這個分頁，不會自動交給老師。',
-    safe: '毋須填寫姓名。請避免寫入個人資料。',
-    a0: '我的想法',
-    a1: '我做了甚麼',
-    a2: '我的證據',
-    ph0: '我原先認為……',
-    ph1: '我改動了……',
-    ph2: '我觀察到……因此……',
-    openCard: '開啟學習卡',
-    downloadCard: '下載學習卡',
-    printCard: '列印學習卡',
-    workCard: '交給老師的檔案為 .dd365card。原有作品請另存工作檔。',
-    nothing: '請先寫下一項觀察。',
-    wrong: '這份學習卡不適用。請核對作品編號、活動和檔案內容。',
-    replace: '用檔案取代現有學習卡？',
-    replaceHint: '目前這張學習卡的內容將會被取代，課堂作品維持不變。',
+    taskHint: '先完成活動，再按「回答」寫下發現。下載功課 PDF 後，按老師指定的方法交回。',
+    filesTitle: '我的作品與功課',
+    work: '匯出作品',
+    continue: '留給自己，下次繼續',
+    save: '儲存進度',
+    open: '開啟舊作',
+    solo: '交給老師',
+    card: '回答與交功課',
+    cardHint: '看題目，寫下發現，下載功課 PDF。',
+    fileHint: '作品檔可在這裏重新編輯，可能包含私人資料。功課 PDF 只收錄題目和回答。',
+    noFile: '這個活動可下載書面回答。',
+    tip: '本頁不會自動儲存或交功課。',
+    safe: '請勿填寫姓名或個人資料。',
+    a0: '我的回答',
+    a1: '我怎樣試',
+    a2: '我看到的證據',
+    ph0: '我認為……因為……',
+    ph1: '我試過……',
+    ph2: '我看到……',
+    openCard: '開啟之前的回答',
+    downloadCard: '下載功課 PDF',
+    printCard: '預覽',
+    workCard: '請自行將原來的 PDF 交給老師。它不包含相片、錄音或可編輯的作品。',
+    numberedCard: 'Safari 加上編號的副本（如 .dd365card-2）可直接開啟，毋須改名。',
+    nothing: '請先寫下你的回答。',
+    wrong: '請選取本活動下載的功課 PDF 或舊版回答檔。',
+    replace: '取代這一題的回答？',
+    replaceHint: '未儲存的文字將被取代。其他題目和作品不會改變。',
     confirm: '確認取代',
     ready: '已建立下載，請檢查下載資料夾。',
-    opened: '已開啟本作品的學習卡。',
-    reviewTitle: '比較同一題的回應',
-    collect: '開啟學生學習卡',
-    moreCards: '加入學習卡',
-    how: '請學生從「檔案」下載學習卡，經學校原有渠道交回。可一次選取多份檔案，在本機並排閱讀。',
-    accepts: '只讀取本活動的 .dd365card，每次課堂最多 50 份。關閉分頁後清除。',
+    opened: '已開啟回答。',
+    reviewStudents: '比較學生的回答',
+    unrecordedPrompt: '這份舊作沒有記錄題目。',
+    restoreStepHint: '將開啟以下題目和回答。活動畫面維持不變。',
+    reviewTitle: '比較學生的回答',
+    collect: '開啟學生功課',
+    moreCards: '再加入',
+    how: '學生按「回答」下載功課 PDF，經學校原有渠道交回。可直接閱讀 PDF，或一次選取多份在這裏比較。',
+    accepts: '可讀取本活動的原始功課 PDF 和舊版回答檔，最多 50 份。列印或轉存後的 PDF 只能閱讀。關閉分頁後清除。',
     loaded: '已讀取',
     omit: '未能加入',
-    badGroup: '只接受本活動的有效學習卡。請核對檔案、大小和數量。',
+    badGroup: '請核對活動和檔案。每次最多 50 份，請使用原始功課 PDF。',
     clearGroup: '清除這批回應',
     areYouSure: '從本頁清除全部回應？',
     stillThere: '原來下載的檔案不會刪除。',
     clear: '清除',
     blank: '未填寫',
     side: '選兩份並排閱讀',
-    response: '學習卡',
+    response: '回答',
     prevCard: '上一份',
     nextCard: '下一份',
     error: '這個操作暫時未能使用，請查看原有工具。',
@@ -805,7 +297,7 @@ export const dd365Texts = {
     guide: '操作說明',
     shortcuts: '投影時可用左右鍵轉頁、空白鍵計時、P 鍵畫線、Esc 鍵離開。',
     fileClass: '下載及分享',
-    report: '學習卡摘要',
+    report: '功課摘要',
     take: '用此步驟開始',
     join: '學生預覽',
     manual: '返回教師桌',
@@ -814,6 +306,74 @@ export const dd365Texts = {
     tag: '課堂',
   },
   en: {
+    leadIn: 'How to run it',
+    clarify: 'If pupils get stuck',
+    exitCheck: 'Before pupils leave',
+    planExtra: 'Pacing, prompts and assessment',
+    overlayTrial: 'Open overlay experiment',
+    notebookName: 'My practice',
+    bookName: 'Diagram book',
+    practiceHint: 'Save diagram books and practice answers separately. Checking and explanations stay private.',
+    numberScope: 'The task includes these values. Drawings, practice and answers stay private.',
+    customActivity: 'Use the values on this question. Change one variable at a time.',
+    storyName: 'Puppet story',
+    filmName: 'Edited film',
+    storySeparate: 'Save the story and edited film separately. Open each in the studio where you made it.',
+    alsoOpen: 'Another project still needs saving',
+    evidenceFull: 'Shorten your existing evidence to make room.',
+    useReading: 'Include this observation',
+    quick: 'Answer',
+    lab: 'Explore',
+    labTitle: 'My investigation',
+    lessonPlan: 'Teaching plan',
+    planPrint: 'Preview lesson plan',
+    coaching: 'How to lead',
+    tryLocal: 'Try in a student tab',
+    openPrompt: 'Back to question',
+    drafts: 'Unsaved responses',
+    myTask: 'My task',
+    otherStep: 'Change question',
+    optional: 'Optional',
+    moreEvidence: 'Add method and evidence',
+    returnFile: 'Return this PDF through your usual school channel.',
+    checkProject: 'Check Downloads for the latest project. Save again if you cancelled.',
+    checkResponse: 'Find this PDF in Downloads. If you cancelled, try again.',
+    confirmed: 'I found the file',
+    confirmPdf: 'I found the PDF',
+    stillWorking: 'Unsaved',
+    checked: 'This copy is confirmed.',
+    returnNotice: 'Now send the file to your teacher.',
+    noAuto: 'Save before leaving. Use Open project next time.',
+    privateReturn: 'Only this question is downloaded. Other drafts stay in the tab.',
+    startHere: 'Try it',
+    labWrite: 'Record a finding',
+    typeGame: 'Game',
+    typeStudio: 'Creative studio',
+    typeTool: 'Learning tool',
+    typeLab: 'Learning lab',
+    caseLabel: 'Case',
+    answersOnly: 'Project and response are saved separately.',
+    checkEdit: 'The response changed. Download a new copy.',
+    again: 'Later',
+    reviewOnly: 'Review only.',
+    privateSave: 'Keep the project file for your next visit.',
+    pendingHint: 'Save your latest changes before leaving.',
+    typedTask: 'Showing the prompt from a saved response. The activity stays as it was.',
+    outOfStep: 'Different question',
+    legacyPrompt: 'This old file has no question. Verify the current task after opening.',
+    assignmentNote: 'Student tabs keep the assigned step when the board advances.',
+    previewTitle: 'Print preview',
+    printBack: 'Back',
+    saveHTML: 'Save HTML',
+    noPrint: 'Could not open a print dialog. Save the PDF instead.',
+    printHint: 'The PDF is an image. For selectable text, save HTML or use system print.',
+    systemPrint: 'Print',
+    savePDF: 'Save PDF',
+    pdfError: 'Could not create a PDF. Open the saved HTML in a browser to print it.',
+    moveHere: 'Move here',
+    moveHint: 'Move the board here with its step, timer and marks.',
+    circleTopic: 'Preset · Circle and line (chord length)',
+    presetScope: 'Assigns the original case. Custom values, drawing and responses stay here.',
     graphics: 'Rendering',
     flat: 'Open a lighter view',
     depth: 'Open the 3D view',
@@ -837,7 +397,7 @@ export const dd365Texts = {
     disabled: 'There is nothing to undo yet.',
     original: 'Original tools',
     files: 'Files',
-    desk: 'Teach',
+    desk: 'For teachers',
     close: 'Close',
     return: 'Back to activity',
     done: 'Done',
@@ -882,7 +442,7 @@ export const dd365Texts = {
     question: 'Lesson question',
     penHint: 'Draw, or tap two endpoints. Your marks stay with this step.',
     presentHint: 'The board shows preset prompts and marks only. Stop sharing before you return to the desk.',
-    blocked: 'Window unavailable. Choose Present here.',
+    blocked: 'Window unavailable. Choose Present to use this page.',
     onPage: 'Return to this activity after presenting.',
     showWork: 'Show current work',
     showWorkHint: 'The current work will be visible. Check names, photos and answers first.',
@@ -891,56 +451,60 @@ export const dd365Texts = {
     expected: 'Outcome',
     check: 'Before class',
     choose: 'Start at',
-    handout: 'Save task sheet',
-    print: 'Print or save PDF',
+    handout: 'Save HTML sheet',
+    print: 'Preview task sheet',
     assignBody: 'Students see the chosen prompt, then enter the same example.',
     link: 'Copy task link',
     qr: 'Student task QR code',
-    noLink: 'This version is local. Present the prompt or give students the task sheet.',
-    noState:
-      'Links contain a preset step only. No session, names or answers are sent. Students need access to the site.',
+    noLink: 'Try a student tab or save a sheet here. Use the school site on other devices.',
+    noState: 'Only the activity, case and step are shared. Work and responses stay private.',
     copied: 'Link copied.',
     selectLink: 'Copy the selected address.',
     openTask: 'Start activity',
     safety: 'No responses included',
-    taskHint: 'After the activity, open Response card in Files to record a finding.',
-    filesTitle: 'Work and responses',
-    work: 'Current work',
-    continue: 'Keep editing',
-    save: 'Save project',
+    taskHint: 'Try the activity, then open Answer. Download your PDF and return it as instructed.',
+    filesTitle: 'My work',
+    work: 'Export work',
+    continue: 'Continue later',
+    save: 'Save progress',
     open: 'Open project',
-    solo: 'Class record',
-    card: 'Response card',
-    cardHint: 'Record a finding and give the file to your teacher.',
-    fileHint: 'Projects and response cards are separate. Save what you need before leaving.',
-    noFile: 'Save a response card for this activity.',
-    tip: 'Kept in this tab only. Nothing is sent automatically.',
-    safe: 'No name needed. Leave out personal details.',
-    a0: 'My prediction',
+    solo: 'For my teacher',
+    card: 'My response',
+    cardHint: 'Read the question, respond and save a PDF.',
+    fileHint: 'Projects may contain private media. Response PDFs include only the question and your answers.',
+    noFile: 'You can download a written response.',
+    tip: 'No autosave or automatic submission.',
+    safe: 'Leave out names and personal details.',
+    a0: 'My answer',
     a1: 'What I tried',
     a2: 'My evidence',
-    ph0: 'At first I thought…',
-    ph1: 'I changed…',
-    ph2: 'I noticed… so…',
-    openCard: 'Open response',
-    downloadCard: 'Save response',
-    printCard: 'Print response',
-    workCard: 'Give the .dd365card file to your teacher. Save the project separately.',
-    nothing: 'Add one observation first.',
-    wrong: 'This card cannot be used here. Check the activity and the file.',
-    replace: 'Replace this response with the selected file?',
-    replaceHint: 'Only the response card will be replaced. Your activity stays intact.',
+    ph0: 'I think … because …',
+    ph1: 'I tried …',
+    ph2: 'I observed …',
+    openCard: 'Open a response',
+    downloadCard: 'Download PDF',
+    printCard: 'Preview',
+    workCard: 'Return the original PDF yourself. It contains no project, photos or voice recordings.',
+    numberedCard: 'You can open numbered Safari copies such as .dd365card-2 without renaming them.',
+    nothing: 'Write your answer first.',
+    wrong: 'Choose a response PDF or legacy response from this activity.',
+    replace: 'Replace this answer?',
+    replaceHint: 'Unsaved text for this question will be replaced. Other tasks and projects stay intact.',
     confirm: 'Replace',
     ready: 'Download started. Check your Downloads.',
-    opened: 'Response card opened.',
+    opened: 'Response opened.',
+    reviewStudents: 'Compare student responses',
+    unrecordedPrompt: 'The original question was not recorded.',
+    restoreStepHint: 'Open these answers with the following prompt. The activity itself stays in place.',
     reviewTitle: 'Compare responses',
-    collect: 'Open student cards',
-    moreCards: 'Add cards',
-    how: 'Students save a card in Files and hand it in through your existing channel. Select several files to compare them here.',
-    accepts: 'Only .dd365card files for this activity. Up to 50 in this tab. Closing the tab clears the list.',
+    collect: 'Open student work',
+    moreCards: 'Add more',
+    how: 'Pupils download a PDF in Answer and return it through the usual school channel. Read the PDF or select several originals here to compare.',
+    accepts:
+      'Up to 50 original response PDFs or older responses from this activity. Reprinted PDFs are for reading only. Cleared when the tab closes.',
     loaded: 'Loaded',
     omit: 'Skipped',
-    badGroup: 'Check the activity, file size and the 50-card limit.',
+    badGroup: 'Check activity and original files. Up to 50 responses per session.',
     clearGroup: 'Clear these cards',
     areYouSure: 'Remove all responses from this tab?',
     stillThere: 'Your downloaded files will be untouched.',
@@ -968,51 +532,493 @@ export const dd365Texts = {
     tag: 'Class',
   },
 }
-export const dd365Lessons = {
-  main: {
-    id: '020',
-    view: 'main',
-    slug: 'wind-shift',
-    area: 'explore',
-    subject: {
-      'zh-HK': '天氣與數據',
-      en: 'Weather and data',
+
+
+// Author the three activities here. A public day is presentation, the stable key travels in saved work.
+import slot from '../lesson/release.json'
+
+type Pair = Record<Locale, string>
+type Task = {
+  code: string, target: string, topic: Pair, ask: Pair, doIt: Pair, explain: Pair, expect: Pair, coach: Pair[],
+  timing: Record<'5'|'10'|'20'|'probe'|'exit', Pair>
+}
+type Profile = {
+  title: Pair, description: Pair, accent: string, subjectKey: string, subject: Pair, team: 1|2|3,
+  limit: Pair, words: Record<string, Pair>, tasks: Task[]
+}
+const mapText = (zh: string, en: string): Pair => ({ 'zh-HK': zh, en })
+export const activity: Profile = {
+  title: mapText('香港地圖小建築師', 'Hong Kong Map Builders'),
+  description: mapText("在十八區建地標，看救護車接送、警車巡邏和街坊上船。你也可駕駛渡輪或設計空中遊程。", "Build across 18 districts. Follow an ambulance or a police patrol, watch passengers board, steer a ferry or fly a route you choose."),
+  accent: '#087363',
+  subjectKey: 'cross',
+  subject: mapText('地理・人文', 'Geography and Humanities'),
+  team: 2,
+  limit: mapText("車程、小徑和遊程只供遊戲。街區圖上的圓點表示地標位置，插圖不按比例，也不標示入口。四位數只表示這幅圖的一格，不能當作地址或官方坐標。換一張地圖前要先看它的圖例。", "Drives, footpaths and flights are imaginary. On a local map the dot marks a place. Pictures do not show scale or entrances. Four figures identify a teaching square on this sheet only. Check the key on every new map."),
+  words: {},
+  tasks: [
+    {
+      code: 'play', target: '#keyTray',
+topic: mapText("建起我的街區", "Build a neighbourhood"),
+      ask: mapText('探病和報失各要找哪個圖例？怎樣從圓點讀出四位數格網座標？', 'Which symbols mean a hospital and a police station? How can you read a four-figure grid reference from a dot?'),
+      doIt: mapText("再按碼頭，選有乘客的水道。讀圖挑戰先按 01、05，再選交點右上方的格子。", "Tap the pier again, then a lane with people. In Grid challenge, tap 01, 05 and the square above and right."),
+      explain: mapText("換個街區再建一座。試用符號說明用途。讀圖挑戰中，方格和圓點各代表甚麼？", "Build in another area. What does the symbol mean? In Grid challenge, what do the square and dot show?"),
+      expect: mapText('設施的用途、圖例、街區和左下角兩條線的號碼。兩組數字各有兩位。', 'Give the service, symbol, neighbourhood and the two line numbers at the lower-left corner. Keep both digits of each pair.'),
+      coach: [
+        mapText("在尖沙咀按 ＋ 建碼頭。若已進入讀圖挑戰，請先選「醫院」。", "Build the pier in Tsim Sha Tsui with +. If you are in Grid challenge, choose Hospital."),
+        mapText('先按下邊的 01，再按左邊的 05。交點是左下角。按交點右上方的格子。', 'Tap 01 at the bottom and 05 on the left. That is the lower-left corner. Tap the square above and right of it.'),
+        mapText('建好後按「試讀格網」，從粉紅圓點反讀兩條線。再到西貢找警署。', 'After building, try Read the grid. Work back from the pink dot. Then find the police station in Sai Kung.'),
+      ],
+      timing: {
+        5: mapText('配對醫院圖例。找出 01 和 05 的交點，用手指出右上方的整個格子。', 'Match the hospital symbol. Find the crossing of 01 and 05. Outline the square above and right with a finger.'),
+        10: mapText('一人按 0105 建天水圍醫院，另一人從西貢警署的圓點反讀 0306。交換角色。', 'One pupil builds Tin Shui Wai Hospital in 0105. The other reads 0306 from the Sai Kung Police Station dot. Swap roles.'),
+        20: mapText('再到東涌建郵政局。比較兩幅街區圖的 0105，討論為何必須說明圖名。試以橙色街道和方向核對其他設施。', 'Build Tung Chung Post Office too. Compare 0105 on the two local maps. Ask why the map name matters. Use streets and directions to check other facilities.'),
+        probe: mapText('為甚麼 0105 不可倒轉寫成 0501？號碼能指出醫院入口嗎？', 'Why would 0501 change the meaning of 0105? Can the reference show an entrance?'),
+        exit: mapText('先說街區名。再讀方格左邊的直線和下邊的橫線，解釋圓點的作用。', 'Name the map. Read the left and lower edges of a square, then explain the dot.'),
+      },
     },
-    team: 3,
-    doIt: {
-      'zh-HK': '隱藏站名，逐步播放同一天的紀錄。選一站，查核連續三筆風向。',
-      en: 'Hide station names. Step through a single day and check three consecutive readings at one station.',
+    {
+      code: 'atlas', target: '#islands',
+      topic: mapText("飛越我的香港", "Fly over my Hong Kong"),
+      ask: mapText("如果從尖沙咀飛往東涌，會向哪個方向飛？", "Which way would you fly from Tsim Sha Tsui to Tung Chung?"),
+      doIt: mapText("在尖沙咀建碼頭，換到東涌建郵政局。按「遊程」，選這兩座地標。", "Build the pier in Tsim Sha Tsui. Switch to Tung Chung and build the post office. Open My trip and select these two places."),
+      explain: mapText("按「起飛」。哪一站在西面？再加一站，飛行路線有甚麼不同？", "Tap Fly. Which stop lies to the west? Add a third stop. How does the flight change?"),
+      expect: mapText("說出起點、另一站和兩地的相對方向。", "Name the starting point, another stop and the direction between them."),
+      coach: [
+        mapText("按小旗或建築放大。上方是北，在九龍左面找大嶼山。", "Tap flags or buildings to zoom in. North is up. Find Lantau to the left of Kowloon."),
+        mapText("按地區名稱換區，在地圖下方選想建的地標。", "Pick a different area by name. Build a place from the pictures below the map."),
+        mapText("同區兩站會放大街道。選三站或以上會飛回起點。航線純屬想像。", "Local hops zoom in on the streets. Trips with three or more stops loop back. These flights are imaginary."),
+      ],
+      timing: {
+        5: mapText('在全港圖尋找九龍和大嶼山，用手指出前往東涌的大致方向。', 'Point out Kowloon and Lantau Island, then indicate the direction towards Tung Chung.'),
+        10: mapText('兩人分別選港島和新界一區，交換讀出地區、街區和地標名稱。', 'Choose districts on Hong Kong Island and in the New Territories. Swap and name the areas and landmarks.'),
+        20: mapText("每組設計三站空中遊程，先飛一圈，再調換次序。交換明信片，比較經過的海灣和島嶼。", "Make a three-stop trip and fly it. Swap the stops around. Trade postcards and compare the bays and islands you pass."),
+        probe: mapText("為甚麼不能用這條航線找出真實的乘車方法？", "Why would this flight path be unsuitable for planning a real journey?"),
+        exit: mapText('舉例說明何時用全港圖，何時用街區圖。', 'Give one use each for the city map and local map.'),
+      },
     },
-    explain: {
-      'zh-HK': '哪三筆紀錄令你改變最初的選擇？若只看一次觀測會怎樣？',
-      en: 'Which three readings changed your first choice? What if you used one reading alone?',
+    {
+      code: 'collection', target: '#symbolBook',
+      topic: mapText('我的圖例收藏', 'My map key'),
+      ask: mapText('哪些不同地標可以共用同一個符號？', 'Which different landmarks can share a symbol?'),
+      doIt: mapText('選「醫院」，找天水圍醫院和聖保祿醫院。看看兩座建築的外形和用途。', 'Choose Hospital. Find Tin Shui Wai Hospital and St. Paul’s Hospital. Compare their shapes and uses.'),
+      explain: mapText("兩間醫院有甚麼共同用途？按下方按鈕，回到街區看位置。", "What do the hospitals have in common? Use the button below to visit the neighbourhood."),
+      expect: mapText('以兩個真實地標說明一個符號。', 'Two real examples of the same symbol.'),
+      coach: [
+        mapText('按圖例找相同用途的地標。試找天水圍醫院和聖保祿醫院。', 'Tap a symbol to find buildings with a similar use. Look for Tin Shui Wai Hospital and St. Paul’s Hospital.'),
+        mapText("選兩座外形不同的建築，說出它們的共同用途。", "Pick two different shapes. What do these buildings have in common?"),
+        mapText("換一張地圖前，記得先看它的圖例。", "Check the key before you use another map."),
+      ],
+      timing: {
+        5: mapText('選「醫院」，找到兩間醫院。', 'Pick Hospital and find two places for medical care.'),
+        10: mapText('找出兩座共用圖例的地標，比較它們的街區和用途。', 'Compare the neighbourhoods and uses of two places with the same symbol.'),
+        20: mapText('各組挑選一個圖例，建起兩座相關地標。交換圖卡，以用途解釋選擇。', 'Choose a symbol and build two matching landmarks. Swap map cards and explain each choice.'),
+        probe: mapText('天水圍醫院與聖保祿醫院的外形不同，為何符號相同？', 'Tin Shui Wai Hospital and St. Paul’s Hospital look different. Why do they share a symbol?'),
+        exit: mapText('說出換用另一張地圖時要先看甚麼，並解釋原因。', 'What should you check first on a new map? Why?'),
+      },
     },
-    expect: {
-      'zh-HK': '一個附有三筆觀測的轉向判斷',
-      en: 'A wind-shift claim backed by three readings',
-    },
-    limit: {
-      'zh-HK': '先列明班內的判準。這是歷史觀測練習，不能當作天氣預報或警告。',
-      en: 'Agree a class rule first. This uses historical data, not a live forecast or warning.',
-    },
-    title: {
-      'zh-HK': '哪區先轉風向？',
-      en: 'Which District Felt It First?',
-    },
-    ask: {
-      'zh-HK': '遮住站名，你能從風向和氣溫看出先後嗎？',
-      en: 'Can you spot the first shift without seeing the station names?',
-    },
-    start: '',
-    dark: false,
-    accent: '#1b617e',
-    feature: false,
-  },
+  ],
 }
 
-export const dd365Files = {
-  main_primary_1: {
-    'zh-HK': '匯出圖卡與列印',
-    en: 'Export or print a card',
+export const mapWords: Record<string, Pair> = {
+  ctSample: mapText("示例城市", "Sample city"),
+  ctSampleFlight: mapText("示例城市 · 起飛", "Sample city · Fly"),
+  ctRiders: mapText("上船 {n} / 6 人", "{n} / 6 aboard"),
+  ctFinishRide: mapText("到達碼頭！", "At the pier!"),
+  ctSteer: mapText("切換水道接載乘客", "Steer to the passengers"),
+  ctStartRide: mapText("按有乘客的水道", "Tap a lane with passengers"),
+  ctLane: mapText("駛入第 {n} 條水道", "Steer into lane {n}"),
+  ctCarry: mapText("駕船載客", "Drive the ferry"),
+  ctSailAgain: mapText("再開一班", "Sail again"),
+  ctSailNext: mapText("駛往下一站", "Next pier"),
+  ctTotalRiders: mapText("共載客 {n} 人", "{n} carried so far"),
+  ctBackMap: mapText("回到街區", "Back"),
+  ctReadLoop: mapText("我設計的遊程從{first}起飛，繞一圈再回來。", "My flight circles {first} and returns there."),
+  ctReadCircle: mapText("我設計的遊程由{first}起飛，共 {n} 站。最後從{last}飛回起點。", "My flight makes a loop of {n} stops, starting at {first} and returning from {last}."),
+
+  ctPlace: mapText("{area} · {name}", "{area} · {name}"),
+  ctFree: mapText("自由建城", "Free build"),
+  ctNight: mapText("點亮夜空", "Night lights"),
+  ctDay: mapText("迎接日出", "Sunrise"),
+  ctChallenge: mapText("讀圖挑戰", "Grid challenge"),
+  ctJourney: mapText("遊程", "My trip"),
+  ctHospital: mapText("天水圍", "Tin Shui Wai"),
+  ctStreet: mapText("走進街區", "Street view"),
+  ctZoom: mapText("放大這一區", "Zoom in here"),
+  ctZoomBack: mapText("回到全港圖", "All Hong Kong"),
+  ctBuildOne: mapText("建起{name}", "Build {name}"),
+  ctPickStop: mapText("選取或移除{name}", "Toggle stop at {name}"),
+  ctPlayOne: mapText("到{name}玩", "Play at {name}"),
+  ctTapRoute: mapText("按地標加站或移除", "Tap to add or remove a stop"),
+  ctHaveFun: mapText("按建好的地標玩一玩", "Play at a landmark"),
+  ctTapBuild: mapText("按地圖上的 ＋ 建造", "Tap + on the map to build"),
+  ctAim: mapText("停在綠色區！", "Hit the green!"),
+  ctGoal: mapText("好球！", "Goal!"),
+  ctTryShot: mapText("再試一次！", "Try again!"),
+  ctScore: mapText("得分 {n}", "Score {n}"),
+  ctInRoute: mapText("已加站", "On trip"),
+  ctAddStop: mapText("加入遊程", "Add stop"),
+  ctOther: mapText("返回本區地標", "Show all local sites"),
+  ctStopN: mapText("第 {n} 站 · {name}", "Stop {n} · {name}"),
+  ctVehicle: mapText("目前乘坐{vehicle}，按一下換飛行工具", "Flying by {vehicle}. Tap to change."),
+  balloon: mapText("熱氣球", "Balloon"),
+  biplane: mapText("小飛機", "Biplane"),
+  airship: mapText("飛船", "Airship"),
+  ctEarlier: mapText("提前一站", "Move earlier"),
+  ctLater: mapText("推後一站", "Move later"),
+  ctRemove: mapText("移除這站", "Remove stop"),
+  ctQuick: mapText("幫我選站", "Plan for me"),
+  ctNeedOne: mapText("先建一座，便可以起飛。", "Build a place to take off."),
+  ctTakeoff: mapText("起飛", "Fly"),
+  ctFold: mapText("收起遊程", "Close itinerary"),
+  ctArrived: mapText("順利抵達！", "Touchdown!"),
+  ctLoop: mapText("環繞{name}", "Loop over {name}"),
+  ctHeading: mapText("飛往{name}", "Flying to {name}"),
+  ctStage: mapText("航段 {n} / {total}", "Leg {n} / {total}"),
+  ctEndTrip: mapText("編排遊程", "Edit trip"),
+  ctRepeat: mapText("再飛一次", "Fly again"),
+  ctContinue: mapText("繼續", "Resume"),
+  ctExample: mapText("示例", "Sample"),
+  ctFreeze: mapText("暫停街上活動", "Pause city life"),
+  ctLive: mapText("繼續街上活動", "Resume city life"),
+  ctMoment: mapText("看看下一刻", "Step city life forward"),
+  ctLookPolice: mapText("看西貢警車", "See the patrol"),
+  ctLookHospital: mapText("看救護車", "See the ambulance"),
+  ctPause: mapText("暫停", "Pause"),
+  ctVisitStop: mapText("到這裏玩", "Play here"),
+  ctLand: mapText("降落", "Land"),
+  ctNextStop: mapText("下一站", "Next stop"),
+  ctModelNote: mapText("微縮模型 · 車程、遊程和出入口屬遊戲設計 · 插圖不按比例", "Miniature city · Imaginary journeys and entrances · Art not to scale"),
+  ctFull: mapText("遊程已有六站。先移除一站，再選新地標。", "There are six stops. Remove one before adding another."),
+  ctZone: mapText("{title}，已建 {n} 座", "{title}, {n} built"),
+  ctHarbour: mapText("維港兩岸", "Victoria Harbour"),
+  ctWest: mapText("屯門和元朗", "Tuen Mun and Yuen Long"),
+  ctCentre: mapText("沙田、荃灣和葵青", "Sha Tin, Tsuen Wan and Kwai Tsing"),
+  ctMills: mapText("荃灣和葵青", "Tsuen Wan and Kwai Tsing"),
+  ctNorth: mapText("北區和大埔", "North and Tai Po"),
+  ctReadStart: mapText("我在{district}的{area}街區圖選址。", "I am choosing a site on the {area} map in {district}."),
+  ctSiteNote: mapText("我在{area}街區圖建了{name}。圖例是「{kind}」，方格是 {ref}。", "On my {area} map I built {name}. The symbol means {kind}. The grid square is {ref}."),
+  ctReadTour: mapText("我的空中遊程共 {n} 站，由{first}到{last}。這是我設計的遊程。", "I planned {n} stops from {first} to {last}. This is my imaginary flight."),
+  ctSkyline: mapText("我的香港小城", "My miniature Hong Kong"),
+  ctNightView: mapText("維港夜色", "Harbour lights"),
+  ctDayView: mapText("飛越香港", "Over Hong Kong"),
+  ctStopList: mapText("我的停靠站", "My stops"),
+  ctNoStops: mapText("遊程可以由這裏開始", "My starting point"),
+  ctBuildMore: mapText("選一座地標建造", "Pick a place to build"),
+  ctPlayAgain: mapText("再玩一次", "Play again"),
+  kick: mapText("射門", "Kick!"),
+  shoot: mapText("投籃", "Shoot!"),
+  launch: mapText("發射火箭", "Launch rocket"),
+  trainRide: mapText("開動火車", "Start the engine"),
+  sailBack: mapText("回航", "Sail back"),
+  railBack: mapText("回程", "Return"),
+  playpier: mapText("開船", "Set sail"),
+  playhotel: mapText("換燈光", "Change lights"),
+  playmedical: mapText("加快接送", "Speed up the ride"),
+  playpolice: mapText("加快巡邏", "Patrol faster"),
+  playfire: mapText("加快出勤", "Speed up the engine"),
+  playsport: mapText("開賽", "Start a match"),
+  playpool: mapText("濺起水花", "Make a splash"),
+  playtheatre: mapText("開演", "Start the show"),
+  playcommunity: mapText("開街坊派對", "Start a party"),
+  playtemple: mapText("點亮燈籠", "Light lanterns"),
+  playmuseum: mapText("打開珍藏", "Open an exhibit"),
+  playlibrary: mapText("翻開故事書", "Open a book"),
+  playmarket: mapText("水果大放送", "Share fruit"),
+  playheritage: mapText("掛起彩旗", "Hang flags"),
+  playarts: mapText("揮灑色彩", "Splash paint"),
+  playrail: mapText("列車出發", "Send a train"),
+  playmail: mapText("加快派信", "Deliver faster"),
+  playmall: mapText("派禮物", "Give out gifts"),
+
+  localTask: mapText("生活任務", "Local mission"),
+  visitTask: mapText("探望外公", "Visit Grandpa"),
+  hospitalStory: mapText("外公正在留院休養。你會去哪裏探望他？", "Grandpa is staying overnight for treatment. Where can you visit him?"),
+  stationStory: mapText("你想向警員報失背包。應該去哪裏？", "Where can you tell a police officer about your missing bag?"),
+  lossTask: mapText("遺失了背包", "A lost backpack"),
+  special17x1: mapText("這裏有醫護人員照顧病人。", "Doctors and nurses care for patients here."),
+  special14x3: mapText("你可以到報案室向警員報失。", "You can report lost property at the report room."),
+  pickSquare: mapText("按方格建造", "Build in a square"),
+  takeReading: mapText("讀出格網座標", "Read the grid"),
+  quizTitle: mapText("從圓點讀出座標", "Read from the dot"),
+  tryReading: mapText("試讀格網", "Read the grid"),
+  finishQuiz: mapText("返回建城", "Back to building"),
+  eastLabel: mapText("下邊的東行線 {v}", "Easting {v} along the bottom"),
+  northLabel: mapText("左邊的北行線 {v}", "Northing {v} on the left"),
+  cellLabel: mapText("方格 {ref}", "Square {ref}"),
+  fourDigits: mapText("四位數格網座標", "Four-figure grid reference"),
+  findSquare: mapText("找直線 {e} 和橫線 {n}。", "Find vertical {e} and horizontal {n}."),
+  followNorth: mapText("再按左邊的橫線號碼 {n}。", "Tap {n} on the left."),
+  traceEast: mapText("先按下邊的藍色 {e}，也可以直接按方格。", "Tap blue {e} below the map or tap the square."),
+  traceNorth: mapText("兩條線相交處是方格的左下角。", "The lines meet at the lower-left corner."),
+  squareNow: mapText("按交點右上方的格子。", "Tap the square above and right of the corner."),
+  cornerTap: mapText("格網座標表示整個方格。", "The reference marks the whole square."),
+  readEast: mapText("找粉紅圓點左邊最近的直線。", "Find the vertical line just left of the pink dot."),
+  readNorth: mapText("找圓點下方最近的橫線。", "Find the horizontal line just below the dot."),
+  eastTip: mapText("先按地圖下邊的藍色號碼。", "Tap a blue number below the map first."),
+  northTip: mapText("再按地圖左邊的橙色號碼。", "Now tap an orange number on the left."),
+  orderTry: mapText("次序倒轉了。先讀下邊的藍色號碼，再讀左邊的橙色號碼。", "Order reversed. Read blue at the bottom first, then orange on the left."),
+  eastTry: mapText("直線 {v} 不合適。沿方格左邊的直線向下看。", "Try again. Follow the left edge of the square down to the blue number."),
+  northTry: mapText("橫線 {v} 不合適。沿方格下邊的橫線向左看。", "Try again. Follow the lower edge of the square left to the orange number."),
+  needNorth: mapText("已讀直線。現在按左邊的橙色號碼。", "You have the vertical line. Now tap an orange number on the left."),
+  cellFlip: mapText("兩組數字倒轉了。先讀 {e}，再讀 {n}。", "The pairs are reversed. Read {e} first, then {n}."),
+  cellColumn: mapText("你按了 {spot}。橫線正確，再找直線 {e}。", "You tapped {spot}. Right row. Find vertical {e}."),
+  cellRow: mapText("你按了 {spot}。直線正確，再找橫線 {n}。", "You tapped {spot}. Right column. Find horizontal {n}."),
+  squareWon: mapText("圓點在 {ref} 方格內。", "The dot is in square {ref}."),
+  readWin: mapText("讀對了！方格是 {ref}。", "Correct! The square is {ref}."),
+  toPolice: mapText("到西貢找警署", "Find Sai Kung Police Station"),
+  goHome: mapText("返回天水圍", "Back to Tin Shui Wai"),
+  readPending: mapText("我在{area}街區圖核對{name}的方格。", "I am checking the square for {name} on the {area} map."),
+  readPartial: mapText("我已找到左邊的直線 {e}，接着要讀下邊的橫線。", "I found vertical line {e} on the left. Next I will read the lower horizontal line."),
+  readJoined: mapText("左邊直線 {e}，下邊橫線 {n}，方格 {ref}。", "Left {e}, below {n}. Square {ref}."),
+  readName: mapText("{area}街區圖 · {name}（{kind}）", "{area} map · {name} ({kind})"),
+  readScope: mapText("這組數字表示整個方格，格內的圓點標示位置。", "The number identifies a square. The dot marks the location within it."),
+  hospitalAddress: mapText("天水圍天壇街 11 號", "11 Tin Tan Street, Tin Shui Wai"),
+  stationAddress: mapText("西貢普通道 1 號", "1 Po Tung Road, Sai Kung"),
+  addressLesson: mapText("地址是{street}。{ref} 是本街區圖的方格編號。", "The address is {street}. The square on this local map is {ref}."),
+  sourceHospital: mapText("醫院管理局 · 天水圍醫院", "Hospital Authority · Tin Shui Wai Hospital"),
+  sourcePolice: mapText("香港警務處 · 警署地址", "Hong Kong Police Force · Station addresses"),
+  sourceGrid: mapText("教育局 · 東行線和北行線示例", "Education Bureau · Eastings and northings"),
+  printGrid: mapText("起點為{name}（{ref}）。從方格左下角，先讀直線，再讀橫線。", "Start at {name} ({ref}). Read the left edge, then the lower edge."),
+  play: mapText("建城", "Build"),
+  atlas: mapText("全港圖", "City map"),
+  collection: mapText("收藏冊", "Album"),
+  placeTitle: mapText("香港地圖小建築師", "Hong Kong Map Builders"),
+  placeKey: mapText("不同地圖的圖例可能不同。", "Check the key on each new map."),
+  compass: mapText("指南針", "Compass"),
+  north: mapText("北", "North"),
+  ne: mapText("東北", "North-east"),
+  east: mapText("東", "East"),
+  se: mapText("東南", "South-east"),
+  south: mapText("南", "South"),
+  sw: mapText("西南", "South-west"),
+  west: mapText("西", "West"),
+  nw: mapText("西北", "North-west"),
+  northWay: mapText("上方", "up"),
+  neWay: mapText("右上方", "up and right"),
+  eastWay: mapText("右方", "right"),
+  seWay: mapText("右下方", "down and right"),
+  southWay: mapText("下方", "down"),
+  swWay: mapText("左下方", "down and left"),
+  westWay: mapText("左方", "left"),
+  nwWay: mapText("左上方", "up and left"),
+  refClock: mapText("鐘樓", "Clock Tower"),
+  refStation: mapText("車站", "Station"),
+  region0: mapText("香港島", "Hong Kong Island"),
+  region1: mapText("九龍", "Kowloon"),
+  region2: mapText("新界", "New Territories"),
+  region3: mapText("離島", "Islands"),
+  lantau: mapText("大嶼山", "Lantau Island"),
+  harbour: mapText("維多利亞港", "Victoria Harbour"),
+  hkShort: mapText("港島", "HK Island"),
+  seePlace: mapText("查看{name}", "View {name}"),
+  starred: mapText("已建 {n} 座", "{n} built"),
+  builtCount: mapText("已建 {n} / {total} 座", "{n} / {total} built"),
+  near: mapText("鄰近{street}", "Near {street}"),
+  buildingNum: mapText("第 {n} 座", "Building {n}"),
+  revisit: mapText("重遊", "Replay"),
+  badgeTitle: mapText("小建築師", "Map builder"),
+  todo: mapText("待建", "To build"),
+  matchKey: mapText("選出相符的圖例", "Choose the matching symbol"),
+  choosePlot: mapText("按空地建造", "Tap a plot to build"),
+  chooseNew: mapText("請先選圖例", "Choose a symbol first"),
+  placeOrDrag: mapText("按空地，或把建築拖到空地上。", "Tap a plot or drag the building to it."),
+  plot: mapText("空地 {ref}", "Plot {ref}"),
+  inspectRef: mapText("起點", "Start"),
+  mapTitle: mapText("{area}街區圖", "{area} neighbourhood map"),
+  street: mapText("街道", "Street"),
+  answerStreet: mapText("最接近{road}。", "Closest to {road}."),
+  questionStreet: mapText("哪塊空地最接近橙色的{road}？", "Which plot is closest to {road} in orange?"),
+  answerGrid: mapText("位於方格 {ref}。", "In square {ref}."),
+  questionGrid: mapText("先讀東行線 {e}，再讀北行線 {n}。", "Read easting {e} first, then northing {n}."),
+  answerCompass: mapText("在{from}的{dir}面。", "{dir} of {from}."),
+  questionCompass: mapText("從{from}看，找{way}的空地。", "Start at {from}. Look {way} for a plot."),
+  keyTry: mapText("{kind}的符號用來標示{use}。再試一次。", "{kind} marks a place to {use}. Try again."),
+  keyMatch: mapText("選對了！", "That matches!"),
+  plotTry: mapText("這裏是{dir}面。試向{goal}面找。", "This is {dir}. Try looking {goal}."),
+  gridTry: mapText("你選了 {spot}。再找 {goal}。", "That is {spot}. Look for {goal}."),
+  roadTry: mapText("再看看橙色街道，還有更近的空地。", "Look along the orange street for a closer plot."),
+  shown: mapText("已標出方格 {ref}。按黃色空地建造。", "Square {ref} is marked. Tap the gold plot."),
+  showHint: mapText("給我提示", "Show hint"),
+  hideHint: mapText("收起提示", "Hide hint"),
+  done: mapText("建好了！", "Built!"),
+  allDone: mapText("香港地圖完成了！", "Your Hong Kong map is complete!"),
+  districtDone: mapText("{area}建成了！", "{area} complete!"),
+  next: mapText("下一座", "Next building"),
+  nextDistrict: mapText("前往下一區", "Next district"),
+  again: mapText("再建這一區", "Rebuild this area"),
+  againBody: mapText("已收藏的地標會保留。次序和線索會改變。", "Your album is safe. The order and clues will change."),
+  viewMap: mapText("看全港圖", "See city map"),
+  myDistrict: mapText("本區地標", "Local landmarks"),
+  localInfo: mapText("按小圓點判斷位置。插圖只作示意，大小與入口不按實況。", "Follow the dots for position. Pictures do not show size or entrances."),
+  legendInfo: mapText("本遊戲自訂圖例。看另一張地圖時，請先讀該圖的圖例。", "This game uses its own symbols. Check the key on each new map."),
+  mapFoot: mapText("教學格網只適用於本圖 · 圓點標示位置 · 插圖不按比例", "Local teaching grid · Dots mark places · Drawings not to scale"),
+  mapCredits: mapText("地圖資料 © 香港特別行政區政府", "Map data © Government of the Hong Kong SAR"),
+  mapSources: mapText("地圖資料及教學建議", "Map sources and teaching ideas"),
+  allDistricts: mapText("香港十八區", "All 18 districts"),
+  districtComplete: mapText("已完成 {n} / 18 區", "{n} of 18 districts complete"),
+  teamMap: mapText("我的香港地圖", "My Hong Kong map"),
+  mapHeading: mapText("從哪一區開始？", "Where shall we build?"),
+  mapDirections: mapText("選一區建地標。換到街區圖，按小圓點看位置。", "Choose a district to build. Switch to Street view to see each dot."),
+  markers: mapText("各區的標記", "District markers"),
+  all: mapText("全部", "All"),
+  mapCTA: mapText("前往建城", "Build here"),
+  mapReview: mapText("到街區看看", "View neighbourhood"),
+  regionalDistrict: mapText("{region} · {district}", "{region} · {district}"),
+  selectArea: mapText("選擇地區", "Choose a district"),
+  changeArea: mapText("換區", "Switch area"),
+  mapNote: mapText("按小旗或建築放大。要查看圓點，請走進街區。", "Tap flags or buildings to zoom. Open Street view to see the dots."),
+  chooseSymbol: mapText("選圖例，找出有相同用途的地標。", "Pick a symbol to find places with the same use."),
+  albumTitle: mapText("我的地標收藏", "My landmark album"),
+  myLandmarks: mapText("已收藏", "Collected"),
+  emptyAlbum: mapText("建好第一座地標，這裏便會出現你的收藏。", "Build a landmark to add it to your album."),
+  showSymbols: mapText("查看圖例", "Browse the key"),
+  albumSticker: mapText("收藏貼紙", "Sticker"),
+  symbolCount: mapText("{n} 個圖例", "{n} symbols"),
+  chooseCard: mapText("選擇地標", "Choose a landmark"),
+  guideUses: mapText("用途", "Use"),
+  myMapKey: mapText("我的圖例", "My map key"),
+  joinKey: mapText("{name}的符號是「{kind}」。", "{name} uses the {kind} symbol."),
+  landmarkFact: mapText("{name}位於{district}。", "{name} is in {district}."),
+  cardTitle: mapText("我的香港建城圖", "My Hong Kong building map"),
+  savePicture: mapText("匯出我的地圖", "Export my map"),
+  readBuild: mapText("我在{area}街區圖建了{name}。圖例是「{kind}」。", "I built {name} on the {area} map. Its symbol is {kind}."),
+  readEmpty: mapText("我正在{area}街區圖為{name}尋找圖例。", "I am looking for a symbol for {name} on the {area} map."),
+  readPlot: mapText("我為{name}選了「{kind}」的圖例，正在地圖上找位置。", "I matched {name} to {kind} and am looking for its location on the map."),
+  readCity: mapText("{area}在{district}，位於{region}。", "{area} is in {district}, {region}."),
+  readAlbum: mapText("我找到「{kind}」圖例。{name}和{other}都使用這個圖例。", "I found {name} and {other} under the {kind} symbol."),
+  readSite: mapText("{name}在{from}的{dir}面，位於方格 {ref}。", "{name} is {dir} of {from}, in square {ref}."),
+  fullCampus: mapText("地標由香港 1980 方格坐標投影。每幅街區圖另設教學格網，四位數只適用於該圖。", "Landmarks use projected Hong Kong 1980 coordinates. Each map has its own four-figure teaching grid."),
+  helpIntro: mapText("按 ＋ 建一座地標，看看誰會走進去。建好天水圍醫院或西貢警署，便可跟着救護車或警車遊街。按暫停細看，或在減少動態模式下逐步觀看。", "Tap + and see who visits. Build Tin Shui Wai Hospital or Sai Kung Police Station and follow a vehicle. Pause for a closer look, or step through with reduced motion."),
+  help1: mapText("駕渡輪、射球", "Sail and shoot"),
+  teach1: mapText("建好同區的兩座地標，街坊便會往來兩地。建好碼頭後，按「駕船載客」。按水面或用上下方向鍵換水道，接載三批乘客。在九龍灣建體育館，等小球進入綠色區時按一下投籃。", "People walk between places you build in each district. Build the pier and select Drive the ferry. Tap the water or use ↑ and ↓ to pick up three groups. Build the sports centre in Kowloon Bay. Shoot when the dot reaches green."),
+  help2: mapText("飛越自己建的香港", "Fly over your city"),
+  teach2: mapText("按「遊程」，選最多六個地標。按飛行工具可以換乘，箭嘴可以調換站次。選一站原地繞圈，兩站直達，三站或以上會飛回起點。用「匯出」製作城市明信片。", "Open My trip and select up to six stops. Tap the craft to change it or use arrows to reorder. One stop circles, two fly one way, and longer trips return home. Export a city postcard."),
+  help3: mapText("試讀 0105", "Try square 0105"),
+  teach3: mapText("在「建城」按「讀圖挑戰」。探病要找醫院。先按地圖下邊的 01，再按左邊的 05，選交點右上方的方格。到西貢，從警署的粉紅圓點反讀 0306。按「自由建城」可繼續玩。", "From Build, open Grid challenge. Find the hospital. Tap 01 below, then 05 at the left. Pick the square above and right of that crossing. Read 0306 from the pink police station dot in Sai Kung. Select Free build to return."),
+  helpLimit: mapText("航線和遊戲場景純屬想像，不能用作導航。四位數表示這幅街區圖的一格，不可當作官方坐標或地址。請按圓點判斷相對位置，插圖不按比例，也不標示入口。", "Flights and play scenes are imaginary. Four figures name a square on one local teaching map. Use dots to compare positions. Pictures do not show scale or entrances. This game is unsuitable for navigation."),
+  sourceData: mapText("地政總署 · 建築物", "Lands Department · Buildings"),
+  sourceGeo: mapText("民政事務總署 · 十八區", "Home Affairs Department · 18 districts"),
+  sourceRoad: mapText("運輸署 · 道路網絡", "Transport Department · Road Network"),
+  sourceLand: mapText("規劃署 · 土地用途", "Planning Department · Land utilisation"),
+  sourceKey: mapText("地政總署 · 街道圖圖例參考", "Lands Department · Street map legend"),
+  sourceGuide: mapText("教育局 · 小學人文科課程架構（4.1.1）", "Education Bureau · Primary Humanities framework (4.1.1)"),
+  sourceTerms: mapText("資料一線通 · 使用條款", "DATA.GOV.HK · Terms of use"),
+  sourceCredit: mapText("地圖資料 © 香港特別行政區政府。DD365 重新編製地圖，另繪教學圖例及插畫。", "Map data © Government of the Hong Kong SAR. Maps adapted by DD365 with original symbols and illustrations."),
+  clock: mapText("鐘樓", "Clock tower"),
+  civic: mapText("政府合署", "Public offices"),
+  park: mapText("公園", "Park"),
+  museum: mapText("博物館", "Museum"),
+  pier: mapText("渡輪碼頭", "Ferry pier"),
+  hotel: mapText("酒店", "Hotel"),
+  library: mapText("圖書館", "Library"),
+  fire: mapText("消防局", "Fire station"),
+  medical: mapText("醫院", "Hospital"),
+  theatre: mapText("表演場地", "Theatre"),
+  rail: mapText("鐵路站", "Rail station"),
+  mail: mapText("郵政局", "Post office"),
+  heritage: mapText("活化建築", "Reused building"),
+  market: mapText("街市", "Market"),
+  sport: mapText("體育場館", "Sports venue"),
+  arts: mapText("藝術中心", "Arts centre"),
+  pool: mapText("游泳池", "Pool"),
+  police: mapText("警署", "Police station"),
+  mall: mapText("商場", "Shopping mall"),
+  temple: mapText("寺院", "Temple"),
+  useMuseum: mapText("參觀展覽的地方", "see exhibitions"),
+  usePier: mapText("乘搭渡輪的地方", "catch a ferry"),
+  useHotel: mapText("供旅客住宿的地方", "stay overnight"),
+  useLibrary: mapText("借書和閱讀的地方", "borrow books"),
+  useFire: mapText("消防員出勤的地方", "find firefighters"),
+  useMedical: mapText("治療病人的地方", "get medical care"),
+  useTheatre: mapText("欣賞表演的地方", "watch a show"),
+  useRail: mapText("乘搭列車的地方", "catch a train"),
+  useMail: mapText("寄信和包裹的地方", "send a letter"),
+  useHeritage: mapText("改作新用途的舊建築", "see a historic building in new use"),
+  useMarket: mapText("購買新鮮食材的地方", "buy fresh food"),
+  useSport: mapText("做運動的地方", "play sports"),
+  useArts: mapText("藝術家創作和展示作品的地方", "make and show art"),
+  usePool: mapText("練習游泳的地方", "swim"),
+  usePolice: mapText("向警員求助的地方", "get help from the police"),
+  useMall: mapText("有許多商店的地方", "shop"),
+  useTemple: mapText("禮佛的地方", "visit a place of worship"),
+  useClock: mapText("有大鐘的建築", "check a clock"),
+  usePark: mapText("散步和休憩的地方", "take a walk"),
+  useCivic: mapText("辦理公共事務的地方", "find public offices"),
+  purposeMuseum: mapText("在這裏參觀展覽。", "Visit an exhibition here."),
+  purposePier: mapText("從這裏乘船過海。", "Catch a ferry across the harbour."),
+  purposeHotel: mapText("旅客可以在這裏留宿。", "Travellers can stay overnight."),
+  purposeLibrary: mapText("來這裏讀書、借書。", "Come here to read or borrow books."),
+  purposeFire: mapText("消防員從這裏出發救火。", "Firefighters set out from here."),
+  purposeMedical: mapText("醫護人員在這裏照顧病人。", "Doctors and nurses care for patients here."),
+  purposeTheatre: mapText("來這裏欣賞舞台表演。", "Watch a live show here."),
+  purposeRail: mapText("從這裏乘搭列車。", "Catch a train from here."),
+  purposeMail: mapText("來這裏寄信、寄包裹。", "Send letters and parcels here."),
+  purposeHeritage: mapText("以前是街市，今天有商店和文化活動。", "This former market now hosts shops and cultural events."),
+  purposeMarket: mapText("來這裏買新鮮食材。", "Shop here for fresh food."),
+  purposeSport: mapText("來這裏運動、比賽。", "Play sports and compete here."),
+  purposeArts: mapText("藝術家在這裏創作和展出作品。", "Artists make and display work here."),
+  purposePool: mapText("來這裏練習游泳。", "Practise swimming here."),
+  purposePolice: mapText("在這裏可向警員求助。", "Ask police officers for help here."),
+  purposeMall: mapText("這裏有許多商店。", "There are many shops here."),
+  purposeTemple: mapText("這裏有供人禮佛的殿堂。", "People come here for Buddhist worship."),
+  special0x1: mapText("到圓頂下看星空，參觀天文展覽。", "Explore the night sky under a dome."),
+  special2x1: mapText("在這裏看香港歷史和文化展覽。", "See exhibitions about Hong Kong culture."),
+  special6x1: mapText("來參觀舊火車站和列車。", "Explore an old station and trains."),
+  special9x1: mapText("走進客家圍屋，看昔日的生活。", "Discover life in a Hakka walled village."),
+  special15x2: mapText("在木構殿堂中禮佛。", "Worship in timber halls."),
+  special15x3: mapText("到這裏游泳。", "Come here for a swim."),
+  special1x1: mapText("到玩具圖書館探索不同玩具。", "Explore the Toy Library inside."),
+  special3x2: mapText("到東涌市政大樓借一本書。", "Borrow a book in the municipal services building."),
+  special5x3: mapText("來欣賞一場粵劇。", "Watch a Cantonese opera."),
+  special7x1: mapText("在港島綫東端乘搭列車。", "Board a train at the eastern end of the Island Line."),
+  special8x2: mapText("走進舊工廠大廈，看藝術家的作品。", "See art in a former factory building."),
+  special10x3: mapText("來挑戰四百米跑道。", "Try the 400-metre running track."),
+  special11x3: mapText("來乘搭南港島綫。", "Catch a South Island Line train here."),
+  special12x2: mapText("跟家人到嬉水池玩水。", "Splash in a leisure pool with your family."),
+  special13x1: mapText("看看能改變座位排列的黑盒劇場。", "Discover a black box theatre with movable seating."),
+  special14x2: mapText("在社區會堂參加街坊活動。", "Join a neighbourhood event at the hall."),
+  special16x1: mapText("在屯馬綫的終點乘搭列車。", "Board a train at the end of the Tuen Ma Line."),
+  special17x2: mapText("相約朋友在室內打羽毛球。", "Play badminton indoors with friends."),
+  salisbury: mapText("梳士巴利道", "Salisbury Road"),
+  canton: mapText("廣東道", "Canton Road"),
+  asSymbols: mapText("看符號", "Symbols"),
+  asBuildings: mapText("看建築", "Buildings"),
+  symbolNote: mapText("符號顯示建築的用途，圓點位置不變。", "Symbols show the use of each building. The dots stay in place."),
+  community: mapText("社區會堂", "Community hall"),
+  purposeCommunity: mapText("街坊可以在這裏參加活動。", "Join a community activity here."),
+  useCommunity: mapText("舉辦社區活動的地方", "join community activities"),
+  museumClue: mapText("看鐘樓右方，找兩塊空地中較低的一塊。", "Look right of the Clock Tower. Choose the lower of the two plots."),
+  printMapNote: mapText("航線由玩家設計。要看地標位置，請用街區圖。", "Players design these imaginary flights. Check a local map for the exact dot."),
+}
+
+const choices = Object.fromEntries(activity.tasks.map(task => [
+  task.code, { ...task, start: '#' + task.code },
+]))
+const facilitation = {
+  byCode: Object.fromEntries(activity.tasks.map(t => [t.code,t.code])),
+  library: Object.fromEntries(activity.tasks.map(t => [t.code,t.timing])),
+}
+export const dd365Lessons = {
+  main: {
+    id:slot.key, day:slot.day ?? '◇', view:'main', slug:slot.slug, type:slot.type,
+    subject:activity.subject, team:activity.team, title:activity.title,
+    accent:activity.accent, dark:false, limit:activity.limit, facilitation, choices,
+    ...choices[slot.preset],
   },
+}
+export const workWords: Record<string,Pair> = {
+  intro:{'zh-HK':'挑戰',en:'Challenge'}, evidence:{'zh-HK':'把觀察加入回應',en:'Add observation to response'},
+  draft:{'zh-HK':'尚未儲存',en:'Unsaved work'}, save:{'zh-HK':'儲存作品',en:'Save work'},
+  open:{'zh-HK':'開啟作品',en:'Open work'}, undo:{'zh-HK':'復原',en:'Undo'}, redo:{'zh-HK':'重做',en:'Redo'},
+  saved:{'zh-HK':'已確認取得作品檔',en:'File confirmed'}, restored:{'zh-HK':'已開啟作品',en:'Work opened'},
+  reset:{'zh-HK':'再試一次',en:'Try again'}, help:{'zh-HK':'玩法',en:'How it works'},
+  local:{'zh-HK':'作品只留在本頁。離開前請儲存作品檔。',en:'Work stays on this page. Save a file before leaving.'},
+  invalid:{'zh-HK':'無法開啟這份作品，原有進度已保留。請選擇本活動的作品檔。',en:'Choose a work file from this activity. Your work has not changed.'},
+  clearTask:{'zh-HK':'要重新開始這道題目嗎？你可以按「復原」取回這一步。',en:'Start this task again? Undo will bring this step back.'},
+  replace:{'zh-HK':'開啟作品會取代目前未儲存的進度。仍要開啟嗎？',en:'Open this file and replace unsaved work?'},
+  changes:{'zh-HK':'選取檔案期間作品有改動，請再選一次。',en:'Your work changed while opening the file. Please choose it again.'},
+  fileHint:{'zh-HK':'作品檔可繼續編輯。回應 PDF 只供分享你填寫的答案。',en:'The work file is editable. A response PDF shares the answers you enter.'},
+  more:{'zh-HK':'下一題',en:'Next task'}, previous:{'zh-HK':'上一題',en:'Previous task'},
+  ...activity.words,
 }

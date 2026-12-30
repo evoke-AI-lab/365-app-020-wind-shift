@@ -1,0 +1,41 @@
+import type { Locale } from './i18n'
+import { mapWords } from './i18n'
+export const classroomTexts: Record<string,Record<Locale,string>> = {
+  ...mapWords,
+  k66e559ab12b0: {'zh-HK': "關閉", en: "Close"},
+  k5902114c52bf: {'zh-HK': "載入工作檔", en: "Open project"},
+  k636f4f38bd61: {'zh-HK': "載入後會取代目前的進度。如要保留，請先下載原有工作檔。", en: "Opening this file replaces this session. Save your current work first if you want to keep it."},
+  k97dd8d6de73f: {'zh-HK': "先儲存", en: "Save first"},
+  k1800e4dbf3b7: {'zh-HK': "取消", en: "Cancel"},
+  k454e67ce328c: {'zh-HK': "載入", en: "Open"},
+  k4caa36f5d05c: {'zh-HK': "已載入工作檔。", en: "Project opened."},
+  kdf10c5d6c7b4: {'zh-HK': "請選用《香港地圖小建築師》的作品檔。不相符的檔案不會改動目前的進度。", en: "Choose a Hong Kong Map Builders work file. Incompatible files leave this game unchanged."},
+  kc65c933569a5: {'zh-HK': "作品與顯示", en: "Work and display"},
+  k559de1991d13: {'zh-HK': "匯出圖卡", en: "Export a card"},
+  k89fa1b6c7de2: {'zh-HK': "下載工作檔", en: "Save project"},
+  kade0b2af36a6: {'zh-HK': "開啟工作檔", en: "Open project"},
+  k9901af49ec96: {'zh-HK': "教師手記與資料來源", en: "Teaching notes and sources"},
+  k8ab674115cc3: {'zh-HK': "退出全螢幕", en: "Exit full screen"},
+  kf46fc0c3957d: {'zh-HK': "全螢幕", en: "Full screen"},
+  kf5acf9a9eed1: {'zh-HK': "重新開始", en: "Start over"},
+  ka09f973fdea4: {'zh-HK': "活動內容只在這一頁處理。離開前請另存工作檔，在共用裝置上使用後請關閉分頁。", en: "All activity data stays on this page. Save before leaving. Close the tab on a shared device."},
+  k8f3710caaef7: {'zh-HK': "教師手記", en: "Teaching notes"},
+  k1017c63cd0b2: {'zh-HK': "資料來源", en: "References"},
+  kfede16efe167: {'zh-HK': "作品圖卡", en: "Your card"},
+  k46f9544fda95: {'zh-HK': "下載圖卡", en: "Save PNG"},
+  k62ad7f590e2b: {'zh-HK': "列印", en: "Print"},
+  k52e42641d4e4: {'zh-HK': "分享", en: "Share"},
+  k1ab23415058a: {'zh-HK': "工作檔", en: "Project"},
+  kf380772ecfb4: {'zh-HK': "分享前請核對畫面及文字，避免包含個人資料。", en: "Check the picture and text for personal details before sharing."},
+  kab10523f10ed: {'zh-HK': "可先下載，再傳送圖卡。", en: "Download the card to share it."},
+  kfd22e67bd4fb: {'zh-HK': "暫時未能匯出，請再試一次。", en: "Could not export. Please try again."},
+  k8955ba2df942: {'zh-HK': "此裝置未能切換全螢幕。", en: "Full screen is unavailable."},
+  ke9a6c94317f8: {'zh-HK': "重新開始？", en: "Start over?"},
+  kfe2b2612ed6d: {'zh-HK': "重新開始會清除建築、遊程、得分和挑戰進度。可按「復原」還原。", en: "Starting over clears buildings, trips, scores and challenge progress. Undo can restore them."},
+}
+export const dd365Files = {
+  main_primary_1: {
+    'zh-HK': '匯出地圖與列印',
+    en: 'Export or print map',
+  },
+}

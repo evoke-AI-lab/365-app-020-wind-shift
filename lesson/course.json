@@ -2,13 +2,14 @@
   "views": [
     {
       "key": "main",
-      "className": "w3 wind",
-      "markup": "<div id=\"studio\"></div><dialog id=\"sheet\"></dialog><div id=\"toast\" role=\"status\" aria-live=\"polite\" hidden></div><div id=\"paper\"></div>",
+      "className": "w3 hk020",
+      "markup": "<div id=\"studio\" data-dd365-follow-language></div><dialog id=\"sheet\"></dialog><div id=\"toast\" role=\"status\" aria-live=\"polite\" hidden></div><div id=\"paper\"></div>",
       "entry": "room/main-boot.mjs",
       "styles": [
         "week-three/src/shared/base.css",
-        "week-three/src/wind/app.css",
-        "room/host.css"
+        "week-three/src/builders/app.css",
+        "room/host.css",
+        "shared.css"
       ],
       "constants": "main.json"
     }

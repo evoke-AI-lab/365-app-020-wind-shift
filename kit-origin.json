@@ -1,0 +1,18 @@
+{
+  "base": "877a332a773d1000128f16e052f995a23ee624c9",
+  "template": "a87e56224376c06cb071f1519522f79638ee5ccd",
+  "origin": {
+    "template": "https://github.com/evoke-AI-lab/365-app-template",
+    "revision": "1ac2d7291f291a170032b360b342a7d3626c49c7",
+    "series": "january",
+    "id": "020",
+    "slug": "wind-shift",
+    "sha256": "06fb690a079ad5f28f6336def3a39ebe45ea22aa398e6429e67f12bc330c744d"
+  },
+  "subject": "builders",
+  "codes": [
+    "play",
+    "atlas",
+    "collection"
+  ]
+}

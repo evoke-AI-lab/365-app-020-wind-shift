@@ -1,6 +1,6 @@
 // Package the build made for the portal, for Azure App Service: .deploy/app/ and, from it, .deploy/app.zip with server.js
 // at its root. Run it after `PORTAL_URL=<the portal's address> pnpm build`. App Service mounts the zip read-only and runs
-// `node server.js` (TEMPLATE.md, "Put it into 365").
+// `node server.js` (README, "Put it into 365").
 //
 // Next.js's standalone output is copied with three changes:
 //   - `.next/static` and `public` are added, which Next.js leaves to us;

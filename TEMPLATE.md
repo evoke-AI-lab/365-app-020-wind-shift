@@ -6,9 +6,9 @@
 
 ## 中文
 
-一個很輕的 Next.js 16 起點，用來寫可以放進 365 的 App，也可以抄走之後自己託管。裏面有：`getUser()`（取得現在的用戶）、`streamChat()`（呼叫 AI，逐字回應）、共用外殼、一個示範頁，以及 `365.json`（App 的自我介紹）。沒有資料庫，沒有登入程式，repo 裏沒有任何 key。
+一個很輕的 Next.js 16 起點，用來寫可以放進 365 的 App，也可以抄走之後自己託管。裏面有：`getUser()`（取得現在的用戶）、`streamChat()` 和 `chatJson()`（呼叫 AI）、共用外殼、一個示範頁，以及 `365.json`（App 的自我介紹）。沒有資料庫，沒有登入程式，repo 裏沒有任何 key。
 
-**365 是甚麼？** 365（<https://starling-365.azurewebsites.net>）是 StarlingMind 的入口網站，放的是給學校用的免費開源 App。它暫時只列出 StarlingMind 自己的 App，所以第二節只適合自己營運入口網站的人，或與 StarlingMind 合作的人。入口網站本身的程式碼並不公開：這個 repo 只有 App 的 template，不能用來架設入口網站。其他人可以取用程式碼，獨立執行自己的 App（第一和第三節）。
+**365 是甚麼？** 365（<https://openstarling.com>）是 StarlingMind 的入口網站，放的是給學校用的免費開源 App。它暫時只列出 StarlingMind 自己的 App，所以第二節只適合自己營運入口網站的人，或與 StarlingMind 合作的人。入口網站本身的程式碼並不公開：這個 repo 只有 App 的 template，不能用來架設入口網站。其他人可以取用程式碼，獨立執行自己的 App（第一和第三節）。
 
 App 有兩種執行方式：
 
@@ -19,6 +19,12 @@ App 有兩種執行方式：
 | AI | 用你自己的 AI 服務和 key | 用 365 的 AI 閘口，App 沒有任何 key |
 | 路徑 | `/` | `/<slug>`（`basePath`） |
 | 怎樣選 | 不設定 `PORTAL_URL` | 建置（build）和執行時都設定 `PORTAL_URL` |
+
+### 製作 DD365 課堂活動
+
+使用 Node.js 24 及下文的 pnpm 版本。在根目錄執行 `pnpm install --frozen-lockfile`，再用 `pnpm classroom lab ../garden-lab` 建立一個可操作的新課堂。可選 `lab` 探究、`game` 遊戲、`studio` 創作或 `tool` 個人工具。四種共用教案、派題、儲存和回應 PDF。原有示範仍然可用。
+
+[查看四種實際畫面、試教步驟和開發指引](classroom/README.md)
 
 ### 一、在本機跑起來
 
@@ -45,16 +51,7 @@ App 有兩種執行方式：
    cp .env.example .env.local
    ```
 
-5. 用文字編輯器打開 `.env.local`，把這三行前面的 `#` 刪去，填上你自己的 AI 服務（任何與 OpenAI 相容的服務都可以；三項都要填，沒有預設的服務）。下面是格式範例，值是假的：
-
-   ```
-   AI_BASE_URL=https://api.example.com/v1
-   AI_API_KEY=你的-key
-   AI_MODEL=模型名稱
-   ```
-
-   `AI_BASE_URL` 是服務的 `/v1` 網址，App 會自己加上 `/chat/completions`。
-
+5. 用文字編輯器打開 `.env.local`，在 `AI_API_KEY=` 後面貼上你自己的 OpenAI key。其他幾行已經填好；想用另一個與 OpenAI 相容的服務，檔案裏的說明會告訴你怎樣改。這個檔案不會進入 git，key 只可以放在這裏。
 6. 啟動：
 
    ```bash
@@ -63,15 +60,35 @@ App 有兩種執行方式：
 
 7. 在瀏覽器打開 <http://localhost:3651>。App 用你瀏覽器的語言顯示：中文或英文，兩者都不是就用中文。輸入一段文字，按「傳送」（英文版是「Send」），AI 會逐字回應。不用登入。
 
-如果沒有填齊三項，頁面仍然會打開，但按「傳送」只會顯示「出現問題，請再試一次。」；終端機會說明缺了哪一項。
+如果沒有填 key，頁面仍然會打開，但按「傳送」只會顯示「這裏尚未開通 AI。」；終端機會說明缺了哪一項。
 
 接着改的地方：
 
 - `app/page.tsx`（和 `app/DemoForm.tsx`）是示範頁，換成你自己的 App，同時刪去示範頁的測試 `app/page.test.ts`。其他測試不依賴示範頁，也不依賴 `365.json` 裏的 slug。
 - `365.json` 的其他欄位是 App 在 365 的自我介紹（見下一節）。
 - `lib/i18n.ts` 是所有畫面文字，每個字串都要有 `zh-HK` 和 `en`。
-- 在伺服器端呼叫 AI：`streamChat(user, messages)`（`lib/ai.ts`）回傳一個文字串流，用法見 `app/api/chat/route.ts`。出錯時會拋出 `AiError`，帶有 `credit_exhausted`、`rate_limited`、`ai_paused`、`usage_unavailable` 等 `code`。
-- `pnpm test` 執行測試。
+- 刪去用來產生其他 App 的 `classroom/`、`scripts/classroom.mjs`、它的測試，以及 `package.json` 裏 `classroom` 那一行；再執行 `pnpm remove esbuild @next/env qrcode-generator`，並刪去 `AGENTS.md`「Packages」裏它們那一行。
+- 要用 AI，見下面「AI 怎樣運作」。App 不用 AI：把 `365.json` 的 `usesAi` 設為 `false`，並刪去 `app/api/chat/`。
+- `pnpm test` 執行測試。其中 `rules.test.ts` 檢查 AI 只經 `lib/ai.ts`、`usesAi` 正確、repo 沒有 key，以及套件版本固定。
+
+**用 AI 工具寫程式？** 規則全部在 `AGENTS.md`：怎樣由 template 開始、AI、`.env`、git、套件和介面設計。Claude Code（`CLAUDE.md`）和 Cursor（`.cursor/rules/365-app.mdc`）都會讀到同一份，所以只需要改 `AGENTS.md`。
+
+**盡量不用伺服器。** StarlingMind 的共用主機會檢查每個 App：只有一頁，頁面除了用戶名稱之外人人相同，又沒有自己的 API（健康檢查除外）、Server Action 和 AI，就直接由檔案提供，同時打開的人數沒有上限。其他 App 要有自己的程序，打開時要等它啟動。所以計算和互動放在瀏覽器裏做，各個步驟放在同一頁，頁面不要在伺服器端讀取網址參數、cookie、日期或別處的資料；這些都可以在瀏覽器裏讀。圖片用 WebP，每張不超過 1 MB，整個 App 不超過 5 MB。
+
+### AI 怎樣運作
+
+瀏覽器呼叫 App 自己的 route，route 呼叫 `lib/ai.ts`，再由它呼叫 AI。整個 App 只有這一條路：
+
+| | 365 模式 | 獨立模式 |
+|---|---|---|
+| 去哪裏 | 365 的 AI 閘口，再去 OpenAI | `AI_BASE_URL` |
+| key | App 沒有 key，`lib/ai.ts` 送出用戶的憑證 | 你自己的 `AI_API_KEY` |
+| 模型 | 由 365 決定 | `AI_MODEL` |
+| 用量 | 365 按 OpenAI 回報的 token 計算，記在用戶和 App 名下，由用戶的 AI 額度扣除 | 只有你的 AI 服務知道 |
+
+所以在 365 之下，App 不用計算、儲存或顯示用量：頂部會顯示用戶還剩百分之幾，詳情在 365 的「額度和用量」頁。不經 `lib/ai.ts` 的呼叫（例如加入 OpenAI 的 SDK）不會被計算，所以不可以這樣做。
+
+要用的只有五件：`aiRoute()` 建立 route，裏面用 `streamChat()` 取得文字，或用 `chatJson()` 按 JSON schema 取得資料（例如一份測驗）；在瀏覽器用 `useAnswer()` 顯示答案，用 `<AiNotice>` 說明為甚麼沒有答案。例子見 `app/api/chat/route.ts` 和 `app/DemoForm.tsx`，規則見 `AGENTS.md` 的「AI」。
 
 ### 二、放進 365
 
@@ -90,9 +107,12 @@ App 有兩種執行方式：
    | `licence` | 授權，例如 `MIT`。 |
    | `repoUrl` | 這個 App 的 GitHub 網址，形式是 `https://github.com/<owner>/<repo>`。頁尾的「在 GitHub 查看原始碼」和額度用完時的「複製這個 App」都連結到這裏。 |
    | `author` | 作者名稱（可不填）。 |
-   | `screenshots` | 截圖網址的陣列，每個都是 `https://` 開頭，最多 10 個，可以是空陣列。 |
+   | `screenshots` | 截圖網址的陣列，最多 10 個，可以是空陣列。每個都是這個 repo 內一個檔案的網址（見下文）。 |
+   | `languages` | App 本身的內容用甚麼語言（可不填）：`zh`、`en`，或兩個都寫。目錄會把它顯示成標籤，訪客也可以按它篩選。入口網站介紹 App 的那一頁永遠是中英文都有，與這一欄無關。 |
 
-   另外可以加 `icon`（`https://` 開頭的圖示網址，可不填）。
+   另外可以加 `icon`（圖示網址，可不填），同樣是這個 repo 內一個檔案的網址。
+
+   **圖片要放在 repo 內。** App 是開源的，所以圖示和截圖都是這個 repo 內的檔案，例如放在 `catalogue/`，複製 App 的人才會一併得到。`365.json` 寫的是 GitHub 直接送出檔案的網址：`https://raw.githubusercontent.com/<owner>/<repo>/main/catalogue/icon.png`。不要用其他網站或儲存空間的網址；入口網站的管理頁會標示不在 repo 內的圖片。
 
 2. **把程式碼放到 GitHub 的公開 repo，`365.json` 在預設 branch 上。** 入口網站從那裏讀 `365.json`，上架也要求是公開 repo。
 
@@ -112,6 +132,14 @@ App 有兩種執行方式：
 
    - GitHub 上：repository 變數 `AZURE_WEBAPP_NAME`（web app 的名稱）和 `PORTAL_URL`（入口網站的網址，`https://` 加主機名稱，後面不加任何東西）；environment `production` 的 secret `AZURE_WEBAPP_PUBLISH_PROFILE`（web app 的 publish profile 全文）。
    - web app 上：Node 24；啟動指令 `HOSTNAME=0.0.0.0 node server.js`；應用程式設定 `PORTAL_URL`（同一個值）、`WEBSITE_RUN_FROM_PACKAGE` = `1`、`SCM_DO_BUILD_DURING_DEPLOYMENT` = `false`；開啟「SCM Basic Auth Publishing Credentials」，否則 publish profile 會被拒絕；健康檢查路徑 `/<slug>/api/health`。
+
+   以上各項可以用一個指令做好。先用 `az login` 和 `gh auth login` 登入，然後在 App 的資料夾執行：
+
+   ```bash
+   pnpm setup:deploy --app <web app 名稱> --group <resource group> --plan <App Service plan> --portal https://365.example.com
+   ```
+
+   這樣只會讀取，然後列出有甚麼要改；加上 `--apply` 才會真的改。已經正確的設定不會再動，所以隨時可以再執行。它會建立 web app（未有的話），做好上面的設定，另外令它只接受 HTTPS、不接受 FTP。在 GitHub 上，它會設定兩個變數，建立只有 `main` 可以使用的 environment `production`，把 publish profile 存成它的 secret，並為 `main` 加上保護規則（已有保護就不動）。publish profile 等於 web app 的密碼：它由 `az` 直接交給 `gh`，不會顯示在畫面，也不會寫進任何檔案。健康檢查路徑和 Always On 要等 App 有回應才設定，所以第一次部署後請再執行一次。`--only azure` 或 `--only github` 只做其中一邊，讓兩個人可以各做各的；GitHub 那一邊要讀取 publish profile，所以也要登入 `az`。建立 environment 和保護 `main` 可能要由 repo 的管理員做。
 
    任何主機都需要：
 
@@ -148,7 +176,7 @@ App 有兩種執行方式：
 
 ### 三、抄走之後自己託管
 
-獨立模式只需要三個環境變數：`AI_BASE_URL`、`AI_API_KEY`、`AI_MODEL`，對象是任何與 OpenAI 相容的服務。不要設定 `PORTAL_URL`。
+獨立模式需要三個環境變數：`AI_BASE_URL`、`AI_API_KEY`、`AI_MODEL`，對象是任何與 OpenAI 相容的服務；`AI_REASONING_EFFORT` 可不填，說明見 `.env.example`。不要設定 `PORTAL_URL`。
 
 ```bash
 pnpm install
@@ -198,9 +226,9 @@ AI_BASE_URL=https://api.example.com/v1 AI_API_KEY=你的-key AI_MODEL=模型名�
 
 ## English
 
-A very light Next.js 16 starter for apps that live in 365, and that you can also copy away and host yourself. It contains `getUser()` (the current user), `streamChat()` (call the AI, answer as it is written), a shared shell, a demo page and `365.json` (the app's introduction). There is no database, no login code and no key in the repo.
+A very light Next.js 16 starter for apps that live in 365, and that you can also copy away and host yourself. It contains `getUser()` (the current user), `streamChat()` and `chatJson()` (call the AI), a shared shell, a demo page and `365.json` (the app's introduction). There is no database, no login code and no key in the repo.
 
-**What is 365?** 365 (<https://starling-365.azurewebsites.net>) is StarlingMind's portal of free, open source apps for schools. For now it lists only StarlingMind's own apps, so part 2 is for people who run a portal themselves or work with StarlingMind. The portal's own code is not public: this repo holds only the template for an app, and you cannot set up a portal from it. Everyone else can take the code and run their app on its own (parts 1 and 3).
+**What is 365?** 365 (<https://openstarling.com>) is StarlingMind's portal of free, open source apps for schools. For now it lists only StarlingMind's own apps, so part 2 is for people who run a portal themselves or work with StarlingMind. The portal's own code is not public: this repo holds only the template for an app, and you cannot set up a portal from it. Everyone else can take the code and run their app on its own (parts 1 and 3).
 
 An app runs in one of two modes:
 
@@ -211,6 +239,12 @@ An app runs in one of two modes:
 | AI | Your own AI service and key | 365's AI gateway; the app holds no key |
 | Paths | `/` | `/<slug>` (`basePath`) |
 | How to choose | Do not set `PORTAL_URL` | Set `PORTAL_URL` when you build and when you run |
+
+### Build a DD365 classroom activity
+
+After `pnpm install --frozen-lockfile`, run `pnpm classroom lab ../garden-lab` to make a new sibling project. Choose `lab`, `game`, `studio` or `tool`. Each includes a working example, lesson plans, assignments, local saving and PDF responses. The original demo remains available.
+
+[See the four examples, classroom walkthrough and authoring guide](classroom/README.md#english)
 
 ### 1. Run it on your machine
 
@@ -237,16 +271,7 @@ You need Node.js 24 and pnpm 10.
    cp .env.example .env.local
    ```
 
-5. Open `.env.local` in a text editor, remove the `#` in front of these three lines and fill in your own AI service (any OpenAI-compatible service works; all three are required and there is no default service). This is the format, with made-up values:
-
-   ```
-   AI_BASE_URL=https://api.example.com/v1
-   AI_API_KEY=your-key
-   AI_MODEL=model-name
-   ```
-
-   `AI_BASE_URL` is the service's `/v1` address; the app adds `/chat/completions` itself.
-
+5. Open `.env.local` in a text editor and paste your own OpenAI key after `AI_API_KEY=`. The other lines are filled in already; for another OpenAI-compatible service, the comments in the file say what to change. This file never goes into git, and it is the only place for the key.
 6. Start it:
 
    ```bash
@@ -255,15 +280,35 @@ You need Node.js 24 and pnpm 10.
 
 7. Open <http://localhost:3651> in a browser. The app is in your browser's language: English or Chinese, and Chinese when it is neither. Type something and press "Send" (「傳送」 in Chinese); the AI answers as it writes. No login.
 
-If the three values are not all set, the page still opens, but "Send" only shows "Something went wrong. Please try again."; the terminal says which one is missing.
+Without the key, the page still opens, but "Send" only shows "AI is not switched on here yet."; the terminal says what is missing.
 
 What to change next:
 
 - `app/page.tsx` (with `app/DemoForm.tsx`) is the demo page. Replace it with your own app and delete the demo's tests, `app/page.test.ts`, with it. The other tests depend neither on the demo page nor on the slug in `365.json`.
 - The other fields of `365.json` introduce the app in 365 (see the next part).
 - `lib/i18n.ts` holds every string on screen; each one needs `zh-HK` and `en`.
-- To call the AI on the server: `streamChat(user, messages)` (`lib/ai.ts`) returns a text stream; see `app/api/chat/route.ts`. Failures throw `AiError`, whose `code` is `credit_exhausted`, `rate_limited`, `ai_paused`, `usage_unavailable` and so on.
-- `pnpm test` runs the tests.
+- Delete what makes other apps: `classroom/`, `scripts/classroom.mjs`, its test, and the `classroom` line in `package.json`. Then run `pnpm remove esbuild @next/env qrcode-generator`, and delete their line under "Packages" in `AGENTS.md`.
+- To use AI, see "How AI works" below. An app without AI: set `usesAi` to `false` in `365.json`, and delete `app/api/chat/`.
+- `pnpm test` runs the tests. Among them, `rules.test.ts` checks that AI goes through `lib/ai.ts` only, that `usesAi` is right, that the repo holds no key, and that packages have exact versions.
+
+**Do you write code with an AI tool?** All the rules are in `AGENTS.md`: how to start from the template, AI, `.env`, git, packages, and the look. Claude Code (`CLAUDE.md`) and Cursor (`.cursor/rules/365-app.mdc`) are both led to it, so `AGENTS.md` is the only one to change.
+
+**Do without a server where you can.** StarlingMind's shared host looks at each app. When it has one page, the same for everybody but for the user's name, and no API of its own (besides the health check), no Server Action and no AI, it is answered from files, and any number of people can open it at once. Any other app needs a process of its own, which has to start first. So calculate and react in the browser, show the steps of a task on one page, and do not read the address's parameters, cookies, the date or data from elsewhere on the server: the browser can read all of these. Use WebP for pictures, at most 1 MB each and 5 MB for the whole app.
+
+### How AI works
+
+The browser calls a route of the app, the route calls `lib/ai.ts`, and that calls the AI. An app has only this one way:
+
+| | 365 mode | Standalone |
+|---|---|---|
+| Goes to | 365's AI gateway, and from there to OpenAI | `AI_BASE_URL` |
+| Key | The app has none; `lib/ai.ts` sends the user's identity token | Your own `AI_API_KEY` |
+| Model | 365 decides | `AI_MODEL` |
+| Use | 365 counts it by the tokens that OpenAI reports, for that user and app, and takes it from the user's AI credit | Only your AI service knows |
+
+So under 365 an app does not count, store or show use: the bar on top shows what percentage the user has left, and 365's "Credit and usage" page the rest. A call that goes past `lib/ai.ts` (with OpenAI's SDK, for example) is not counted, so do not make one.
+
+There are only five things to use: `aiRoute()` makes the route, and in it `streamChat()` gets a text, or `chatJson()` gets data in the shape of a JSON schema (a quiz, for example); in the browser `useAnswer()` shows the answer, and `<AiNotice>` says why there is none. See `app/api/chat/route.ts` and `app/DemoForm.tsx` for an example, and "AI" in `AGENTS.md` for the rules.
 
 ### 2. Put it into 365
 
@@ -282,9 +327,12 @@ What to change next:
    | `licence` | The licence, for example `MIT`. |
    | `repoUrl` | This app's GitHub address, in the form `https://github.com/<owner>/<repo>`. The footer link "View the source on GitHub" and the "copy this app" link shown when credit runs out both go there. |
    | `author` | The author's name (optional). |
-   | `screenshots` | An array of screenshot addresses, each starting with `https://`, at most 10; it may be empty. |
+   | `screenshots` | An array of screenshot addresses, at most 10; it may be empty. Each is the address of a file in this repository (see below). |
+   | `languages` | The languages of the app's own content (optional): `zh`, `en`, or both. The directory shows them as tags, and visitors can filter by them. The portal's own page about the app is always in both languages, whatever this says. |
 
-   You can also add `icon` (an `https://` address of an icon, optional).
+   You can also add `icon` (the address of an icon, optional), which is a file in this repository as well.
+
+   **Pictures go into the repository.** The app is open source, so its icon and its screenshots are files in this repository, for example under `catalogue/`: whoever copies the app then has them too. `365.json` names them by the address from which GitHub serves the file itself: `https://raw.githubusercontent.com/<owner>/<repo>/main/catalogue/icon.png`. Do not use an address of another site or of a storage service; the portal's admin pages mark a picture that is not in the repository.
 
 2. **Put the code in a public GitHub repo, with `365.json` on the default branch.** The portal reads `365.json` from there, and publishing needs a public repo.
 
@@ -304,6 +352,14 @@ What to change next:
 
    - On GitHub: the repository variables `AZURE_WEBAPP_NAME` (the web app's name) and `PORTAL_URL` (the portal's address: `https://` and the host name, with nothing after it); the secret `AZURE_WEBAPP_PUBLISH_PROFILE` in the environment `production` (the whole text of the web app's publish profile).
    - On the web app: Node 24; the startup command `HOSTNAME=0.0.0.0 node server.js`; the app settings `PORTAL_URL` (the same value), `WEBSITE_RUN_FROM_PACKAGE` = `1` and `SCM_DO_BUILD_DURING_DEPLOYMENT` = `false`; "SCM Basic Auth Publishing Credentials" switched on, or the publish profile is refused; the health check path `/<slug>/api/health`.
+
+   One command sets all of this up. Sign in with `az login` and `gh auth login`, then in the app's folder:
+
+   ```bash
+   pnpm setup:deploy --app <web app name> --group <resource group> --plan <App Service plan> --portal https://365.example.com
+   ```
+
+   As it stands it only reads, and lists what it would change; add `--apply` to make the changes. What is right already is left alone, so it can be run again at any time. It creates the web app if there is none, gives it the settings above, and makes it accept HTTPS only and no FTP. On GitHub it sets the two variables, creates the environment `production` that only `main` may use, stores the publish profile as its secret, and adds a rule that protects `main`, unless it is protected already. The publish profile is a password for the web app: it goes from `az` straight to `gh`, and is never shown or written to a file. The health check path and Always On are set only once the app answers, so run the command once more after the first deployment. `--only azure` or `--only github` does one half, so that two people can each do theirs; the GitHub half reads the publish profile, and so needs `az` too. Creating the environment and protecting `main` may take an admin of the repository.
 
    Any host needs:
 
@@ -340,7 +396,7 @@ Opened directly, <http://localhost:3651/demo> has no identity token signed by th
 
 ### 3. Host it yourself
 
-Standalone mode needs only three environment variables: `AI_BASE_URL`, `AI_API_KEY` and `AI_MODEL`, pointing at any OpenAI-compatible service. Do not set `PORTAL_URL`.
+Standalone mode needs three environment variables: `AI_BASE_URL`, `AI_API_KEY` and `AI_MODEL`, pointing at any OpenAI-compatible service. `AI_REASONING_EFFORT` is optional; `.env.example` says when you need it. Do not set `PORTAL_URL`.
 
 ```bash
 pnpm install
