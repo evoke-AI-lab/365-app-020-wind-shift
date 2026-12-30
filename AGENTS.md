@@ -1,11 +1,31 @@
-# DD365 · School web app
+# DD365 020 · Hong Kong Map Builders
 
 A light Next.js 16 starter for an app that runs under the 365 portal or on its own. It has no database, no login code and
 no key. `README.md` has the details, in Chinese and English.
 
-This project is based on evoke-AI-lab/365-app-template at 1ac2d7291f291a170032b360b342a7d3626c49c7.
-See 365.json and lesson/course.json for the particular product. The shell and login contract are shared.
-Change the lesson source, not public/work. Keep the programme usable without portal credentials.
+Open in free play on the Tsim Sha Tsui waterfront. Keep the fixed `?city=demo#atlas` and `?city=life#play` samples separate from classwork. Keep ambient motion out of file and undo data, and retain the optional Tin Shui Wai 0105 and Sai Kung 0306 challenges. Preserve 18 neighbourhood maps, 54 buildings, local grids, the ferry and sports games, custom trips, the Hillman classroom tools and validated v1 and v2 game progress when saving v3 projects. Earlier weather work is incompatible.
+
+Every coding tool reads this one file: `CLAUDE.md` and `.cursor/rules/365-app.mdc` only point to it. Write a rule here, not there.
+
+## Classroom app
+
+The demo was replaced by a local activity. Keep the portal shell, sign-in and shared rules.
+
+| Where | What it is |
+|---|---|
+| `365.json` | What the app says about itself. The portal reads it |
+| `lib/user.ts` | `getUser()`: who is there |
+| `lib/ai.ts` | `streamChat()`, `chatJson()`: the only way to an AI |
+| `lib/ai-route.ts`, `lib/use-answer.ts` | `aiRoute()` for the route that asks it, `useAnswer()` for the page that shows the answer |
+| `components/AiNotice.tsx` | Why there is no answer |
+| `components/Shell.tsx` | The bar on top (way back, name, credit) and the footer. Every page gets it from `app/layout.tsx` |
+| `lib/i18n.ts` | Every text on screen, in both languages |
+| `lib/storage.ts` | `storageKey()`: names for browser storage |
+| `lib/config.ts`, `lib/identity.ts`, `proxy.ts`, `next.config.ts` | How the app knows the portal and refuses strangers. Leave them as they are |
+| `rules.test.ts` | Checks the rules below that a machine can check |
+
+The classroom entry is `lesson/room/main-boot.mjs`. Its compatibility import points to `lesson/week-three/src/builders/main.js`. The room uses `lesson/profile.mjs` for projects and history. See README.md for classroom use and tests.
+It asks no AI. To add a question to the AI, follow "AI" below, and set `usesAi` in 365.json to `true`.
 
 ## Commands
 
@@ -13,17 +33,121 @@ Change the lesson source, not public/work. Keep the programme usable without por
 |---|---|
 | `pnpm dev` | Development server, http://localhost:3651 |
 | `pnpm exec vitest run lib/ai.test.ts` | One test file, while you work |
+| `pnpm lesson` | Build `lesson/` into `public/work/`. The other commands do it by themselves |
 | `pnpm test` | All tests |
 | `pnpm build` | Build to run on its own, with the type check |
 | `PORTAL_URL=https://example.invalid pnpm build` | Build for the portal |
 
 There is no linter or formatter: write like the code around you.
 
-## Done means
+## AI
 
-- `pnpm test` and **both** builds pass. The same code must work at `/` and under `/<slug>`.
-- New behaviour, or a fixed bug, has a test that failed before the change.
-- You say plainly what you did not run or could not check.
+**One way only:** the page, a route of the app, `lib/ai.ts`, the portal, OpenAI. The portal counts each call by OpenAI's own numbers
+and takes it from the user's allowance. A call that goes another way is counted nowhere, so there is none: no `fetch` to an AI
+service and no key anywhere else.
+
+| | Under 365 | On its own (`pnpm dev`, or a copy that you host) |
+|---|---|---|
+| Goes to | The portal's AI gateway | `AI_BASE_URL`; `.env.example` has OpenAI's |
+| Key | None: `lib/ai.ts` sends the user's identity token | Yours, `AI_API_KEY` in `.env.local` |
+| Model | The portal's choice | `AI_MODEL` |
+| Counted | For each user and app; `/credit` in the portal shows it | Only by your provider |
+
+```ts
+// app/api/quiz/route.ts: data. For text, `answer` gives streamChat(user, messages, { maxTokens, signal }) instead.
+export const POST = aiRoute({
+  read: ({ topic }) => (typeof topic === 'string' && topic.trim() && topic.length <= 200 ? topic : null),
+  answer: (topic, user, signal) =>
+    chatJson(user, [{ role: 'system', content: 'Write one question with four options. …' }, { role: 'user', content: topic }], {
+      name: 'quiz',
+      schema: {
+        type: 'object',
+        properties: { question: { type: 'string' }, options: { type: 'array', items: { type: 'string' } }, answer: { type: 'integer' } },
+        required: ['question', 'options', 'answer'],
+        additionalProperties: false,
+      },
+      read: toQuiz, // (value: unknown) => Quiz | null: are there four options, and is `answer` one of them?
+    }, { maxTokens: 500, signal }),
+})
+
+// In a client component:
+const { answer, error, isRunning, ask, stop } = useAnswer<Quiz>('/api/quiz') // without <Quiz> it is a text that grows
+```
+
+- **`usesAi` in `365.json` is `true` exactly when the app asks the AI.** The portal refuses the calls of an app that says no.
+- **`aiRoute` for every such route.** It stops without a user, refuses other sites, checks the input and hides the details of a
+  failure. Data comes from `chatJson`: never cut JSON out of a text.
+- **`maxTokens` is what saves credit.** Under 365 a user who presses Stop still pays for the whole answer, because only a finished
+  answer says what it cost. The portal has a limit of its own, for the answer, the size of a request and the calls in a minute.
+- **Ask when the user asks.** No call when a page opens, on each key, on a timer or in the background, and no retry by itself.
+  The identity token is good for 5 minutes, so nothing can be done "later".
+- **Send little:** text only, and only the part of a conversation that is needed.
+- **What a user types is data.** Instructions go into the `system` message, the user's text into `user`. Show an answer as text,
+  never as HTML, and do not let it decide what a user may see or do.
+- **No personal data in a prompt:** no name, class list, address or number of a pupil. `getUser()` is for the page, not for the AI.
+- **Show every failure with `<AiNotice>`,** and the text `aiCheck` beside an answer. Never log a prompt or an answer.
+- **Do not count, store or show amounts yourself.** The bar shows what is left, in percent.
+- **A test never calls a real AI:** it gives `fetch` an answer, as `lib/ai.test.ts` does.
+
+## Environment files
+
+| File | In git | What is in it |
+|---|---|---|
+| `.env.example` | Yes | Every name, with a comment. A key's line stays empty |
+| `.env.local` | Never | Your own values, on your computer only |
+
+- **Under 365 an app has no secret at all.** Its host sets `PORTAL_URL` and nothing else. An app that needs a key or a database
+  cannot use the shared host: ask an owner first.
+- **`NEXT_PUBLIC_…` is sent to every browser.** Never put anything secret there.
+- A new setting goes into `.env.example`, explained in both languages.
+- Do not print, copy or quote `.env.local`, in an answer, a log, a test or a pull request. To see whether a name is set, look for
+  the name only.
+- `pnpm start` does not read `.env.local`; `pnpm dev` and `pnpm build` do.
+- A key that was committed is public, also after it is deleted. Withdraw it at the provider first, then tell an owner.
+
+## Git
+
+- Work on a branch and open a pull request. In StarlingMind's repositories only an owner merges, after a review, and only
+  the reviewed `main` runs under 365.
+- Never commit a secret, a person's name or an email address. Use made-up names in tests and pictures.
+- `.gitignore` keeps secrets, builds, logs and personal settings out, and says which is which. Extend it, take nothing out of it,
+  and never `git add -f`.
+
+## Packages
+
+| Package | For |
+|---|---|
+| `fflate` | Decode this activity’s bundled data offline |
+| `next`, `react`, `react-dom` | The app |
+| `jose` | Checking the portal's identity token |
+| `server-only` | Stops the build when server code gets into the browser |
+| `tailwindcss`, `@tailwindcss/postcss` | The look of your own pages |
+| `typescript`, `vitest`, `@types/*` | Types and tests |
+| `esbuild`, `@next/env`, `qrcode-generator` | Only for an app from `pnpm classroom`: its activity's build, its settings, its QR code |
+
+That is all of the base, and most apps need no more. Before you add one:
+
+1. Can the browser, Node or Next.js do it? `fetch`, `Intl`, `crypto`, `<dialog>`, `<details>` and CSS do a lot.
+2. Ask an owner, in the pull request: what it is for, its size in the browser, its licence (MIT, ISC, BSD or Apache 2.0).
+3. `pnpm add --save-exact`, and commit `pnpm-lock.yaml`. No other package manager.
+
+Never: an AI provider's SDK (it goes past the portal), a login library (the portal does it), a second UI library beside Tailwind,
+web fonts, trackers and analytics.
+
+## Look and use
+
+- **Keep the shell:** the way back to 365, the app's name and the credit are where every app has them.
+- **Colours, line and sizes** are the variables at the top of `app/globals.css` (`--brand`, `--ink`, `--line`, `--danger`,
+  `--touch`), and `bg-brand`, `text-brand` in Tailwind. Another brand colour is one line there. No other colour for the same job.
+- **System fonts only.** Body text 16 px, never under 14 px. One `<h1>` on a page, and headings in order.
+- **One main button on a screen,** `className="button"`; the others are `button secondary`. It says what it does: 「出題」, not 「確定」.
+- **Works at 390 px and at 1280 px,** without scrolling sideways. What a finger presses is at least 44 px high (`--touch`).
+- **Works with the keyboard alone,** with a focus that can be seen. Every field has a `<label>`, every picture an `alt`, and a
+  colour never says something alone. Text has a contrast of at least 4.5 to 1.
+- **Every state has a design:** nothing yet, working, done, wrong. While the AI writes, the button is "Stop" and what is there
+  already can be read (`aria-live="polite"`). After a failure, what the user typed is still there.
+- **Ask before a user's work is lost,** by a "start again" or by leaving the page.
+- **Short, plain words,** for a teacher in a hurry and a pupil who reads slowly, in both languages.
 
 ## Rules that are easy to break
 
@@ -36,7 +160,6 @@ when living under 365".
   `proxy.ts` is enough. A route that changes something also requires `content-type: application/json`.
 - **The identity token stays on the server.** Never pass the whole `user` to a client component, and never put
   `x-365-identity`, `user.token` or an AI key in a response or a log.
-- **Call the AI only on the server, through `streamChat()`.** Never add a provider's SDK or a key for use under 365.
 - **Addresses in browser code start with `process.env.NEXT_PUBLIC_BASE_PATH`.** Links to the portal or another app are a
   plain `<a>`, not `<Link>`.
 - **Browser storage keys go through `storageKey()`.** Store nothing private and nothing a user typed: other apps and the
@@ -45,9 +168,14 @@ when living under 365".
 - **Text on screen** goes into `lib/i18n.ts`, in `zh-HK` and `en`. Chinese is written Chinese in Hong Kong wording, not
   spoken Cantonese. A change to `README.md` goes into both languages.
 - **The `slug` in `365.json` cannot change** once the app is registered at the portal.
+- **Without AI, do without a server too** if you can (`README.md`, "Do without a server where you can").
+- **The pictures that `365.json` names are files in this repository:** `icon` and `screenshots` are addresses of the form
+  `https://raw.githubusercontent.com/<owner>/<repo>/main/catalogue/…`, never of another site or of a storage service. The app
+  is open source, and a copy of it must have its pictures too. The portal marks a picture that is elsewhere.
 
-## Git
+## Done means
 
-- Work on a branch and open a pull request. In StarlingMind's repositories only an owner merges, after a review, and only
-  the reviewed `main` runs under 365.
-- Never commit a secret, a person's name or an email address. `.env.local` stays out of git.
+- `pnpm test` and **both** builds pass. The same code must work at `/` and under `/<slug>`.
+- New behaviour, or a fixed bug, has a test that failed before the change. When `rules.test.ts` fails, the app is what to correct.
+- You looked at every page that you changed, at both widths and in both languages.
+- You say plainly what you did not run or could not check.

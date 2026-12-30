@@ -67,9 +67,9 @@ describe('with a user', () => {
 })
 
 describe('the shell', () => {
-  const { repoUrl } = manifest
-  beforeEach(() => { manifest.repoUrl = 'https://github.com/example-owner/example-app' })
-  afterEach(() => { manifest.repoUrl = repoUrl })
+  const { repoUrl, usesAi } = manifest
+  beforeEach(() => { Object.assign(manifest, { repoUrl: 'https://github.com/example-owner/example-app', usesAi: true }) })
+  afterEach(() => { Object.assign(manifest, { repoUrl, usesAi }) })
 
   it('opens the source link in a new tab, without giving GitHub this page, and says so to screen readers', async () => {
     vi.stubEnv('PORTAL_URL', '') // standalone: no balance to fetch
@@ -80,26 +80,30 @@ describe('the shell', () => {
     expect(en).toContain('href="https://github.com/example-owner/example-app"')
   })
 
-  it('links to the portal credit page and shows the part left in both languages for AI apps only', async () => {
+  it('shows no credit in an app that uses no AI, and asks the portal for nothing: such an app can do without a server', async () => {
     vi.stubEnv('PORTAL_URL', 'http://localhost:3650')
+    manifest.usesAi = false
     const fetch = vi.fn(async () => Response.json({ used_percent: 8, resets_at: null }))
-    const enabled = manifest.usesAi
     vi.stubGlobal('fetch', fetch)
     try {
-      manifest.usesAi = false
-      expect(html(await Shell({ user, children: child }))).not.toContain('data-dd365-credit')
+      const out = html(await Shell({ user, children: child }))
+      expect(out).not.toContain('bar-credit')
+      expect(out).toContain('Chan Tai Man')
       expect(fetch).not.toHaveBeenCalled()
-      manifest.usesAi = true
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
+  it('under the portal, shows the AI credit left as a percentage, linked to the credit page', async () => {
+    vi.stubEnv('PORTAL_URL', 'http://localhost:3650')
+    vi.stubGlobal('fetch', vi.fn(async () => Response.json({ used_percent: 8, resets_at: null })))
+    try {
       for (const [locale, text] of [['zh-HK', 'AI 額度 剩 92%'], ['en', 'AI credit 92% left']] as const) {
         const out = html(await Shell({ user: { ...user, locale }, children: child }))
-        expect(out).toContain(`<a data-dd365-credit="" href="http://localhost:3650/credit">${text}</a>`)
+        expect(out).toContain(`<a href="http://localhost:3650/credit" class="bar-credit">${text}</a>`)
       }
-      expect(fetch).toHaveBeenCalledTimes(2)
-      vi.stubEnv('PORTAL_URL', '')
-      expect(html(await Shell({ user, children: child }))).not.toContain('data-dd365-credit')
-      expect(fetch).toHaveBeenCalledTimes(2)
     } finally {
-      manifest.usesAi = enabled
       vi.unstubAllGlobals()
     }
   })

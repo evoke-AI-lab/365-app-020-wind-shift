@@ -1,0 +1,44 @@
+/* Subject navigation lives below the common bar and is still reachable at 320 px. */
+.w3 [data-dd365-work]{background:var(--paper);color:var(--ink);min-height:100svh}
+.w3 #studio>header.studioHead{width:100%;margin:0 auto!important;max-width:none;position:relative}
+.w3 #studio .investigate{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:12px auto 15px;max-width:1480px}
+.w3 #studio .investigate nav,.w3 .subTools{display:flex;align-items:center;gap:4px}
+.w3 #studio .investigate nav{padding:3px;border:1px solid var(--line);background:var(--white);border-radius:15px;max-width:100%}
+.w3 #studio .investigate :is(button,select){min-width:44px;min-height:44px;justify-content:center}
+.w3 #studio .investigate nav button{background:transparent;color:var(--sub);border-color:transparent;padding:8px 15px;white-space:normal;line-height:1.23}
+.w3 #studio .investigate nav button[aria-current]{background:var(--accent);color:var(--button);border-color:transparent;box-shadow:0 2px 4px #1224331c}
+.w3 #studio .investigate :focus-visible,.w3 .w3-guide button:focus-visible,.w3 .guide-target:not(:focus){outline:3px solid #ec9226;outline-offset:3px}
+.w3 .w3-guide{position:fixed;right:22px;bottom:max(20px,env(safe-area-inset-bottom));width:min(358px,calc(100vw - 28px));z-index:120;overflow:auto;max-height:48svh;background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:19px;box-shadow:0 8px 60px #102c4642;padding:10px 19px 16px;text-align:left}
+.w3 .w3-guide.above{bottom:auto;top:max(14px,env(safe-area-inset-top))}
+.w3 .w3-guide.leftSide{right:auto;left:18px}
+.w3 .w3-guide>div{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--sub);font-size:14px}
+.w3 .w3-guide>div:last-child{margin-top:13px}
+.w3 .w3-guide h3{margin:0 0 6px;font-size:20px}
+.w3 .w3-guide button{min-width:44px;min-height:44px}
+.w3 .w3-guide [data-walk=stop]{font-size:23px;background:transparent;border:none}
+.w3 .w3-guide [data-walk=next]{margin-inline-start:auto}
+.w3 .w3-guide p{font-size:16px;line-height:1.55;margin:0}
+@media(max-width:820px){
+  .w3 #studio .investigate{gap:6px}
+  .w3 #studio .investigate nav button{font-size:14px;padding:7px}
+  .w3 #studio .investigate .subTools .export{padding:7px 10px}
+}
+@media(max-width:670px){
+ .w3 #studio .investigate{margin:8px auto 12px;flex-wrap:wrap;gap:5px}
+ .w3 #studio .investigate nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:1;min-width:0;gap:2px}
+ .w3 #studio .investigate nav button{padding:5px;min-width:0!important;font-size:13px;overflow-wrap:anywhere}
+ .w3 #studio .investigate nav button svg{display:none}
+ .w3 #studio .investigate .subTools{gap:2px}
+ .w3 #studio .investigate .subTools .export span{display:none}
+ .w3 .w3-guide,.w3 .w3-guide.leftSide{left:14px;right:auto;bottom:13px;width:calc(100vw - 28px)}
+ .w3 .w3-guide.above{bottom:auto}
+}
+@media print{.w3-guide,.investigate{display:none!important}}
+
+.w3 #workspace{background:transparent}
+.w3 #studio .investigate .subTools button{position:relative}
+.w3 #studio .investigate button:focus-visible{outline:3px solid #2193d8;outline-offset:2px}
+@media(max-width:380px) {
+  .w3 #studio .investigate .subTools :is(button,.export){padding-inline:5px}
+  .w3 #studio .investigate nav button {font-size:12.5px;padding-inline:1px}
+}

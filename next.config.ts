@@ -1,5 +1,5 @@
 import type { NextConfig } from 'next'
-import { getMode, getPortalUrl, getSlug } from './lib/config'
+import { getCreditUrl, getMode, getPortalUrl, getRepoUrl, getSlug } from './lib/config'
 
 // Under the portal the app is served at /<slug>, so the base path and the allowed Server Action origin come from
 // PORTAL_URL. Both are fixed when you build, so PORTAL_URL must be set for `pnpm build` too.
@@ -11,12 +11,11 @@ const basePath = portalUrl ? `/${getSlug()}` : ''
 
 const config: NextConfig = {
   output: 'standalone',
-  devIndicators: false,
-  // Each package builds on its own, including when checked out inside a larger school workspace.
-  turbopack: { root: process.cwd() },
   outputFileTracingRoot: process.cwd(),
+  turbopack: { root: process.cwd() },
   ...(portalUrl && { basePath }),
-  env: { NEXT_PUBLIC_BASE_PATH: basePath },
+  // For code in the browser. None of these is secret.
+  env: { NEXT_PUBLIC_BASE_PATH: basePath, NEXT_PUBLIC_CREDIT_URL: getCreditUrl() ?? '', NEXT_PUBLIC_REPO_URL: getRepoUrl() ?? '' },
   // Under the portal, Next's image optimiser cannot fetch the app's own images, so serve them as they are.
   images: { unoptimized: true },
   experimental: {

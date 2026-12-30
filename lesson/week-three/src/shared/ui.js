@@ -1,4 +1,8 @@
-import { classroomTexts } from '../../../../lib/i18n.ts'
+import { classroomTexts } from '../../../../lib/subject.ts'
+import { activity as lessonProfile } from '../../../../lib/i18n.ts'
+import { workbook,maxBytes } from '../../../profile.mjs'
+import { makeTour } from '../../../tour.mjs'
+import { readStep,prepTime } from '../../../room/model.mjs'
 // icons: Menu X ChevronRight FileDown FolderOpen Download BookOpen Languages Maximize Minimize Printer RotateCcw Share2 Image Check CheckCheck ArrowLeft ArrowRight CircleHelp Info ChevronDown ChevronLeft Plus Minus Play Pause Save Trash2 Undo2 Redo2 RefreshCw NotebookPen CircleCheck CircleAlert Eye EyeOff Shuffle ZoomIn ZoomOut Expand Move MoveHorizontal MousePointer2 CircleDot SlidersHorizontal
 export const $ = (s, p = document) => p.querySelector(s)
 export const $$ = (s, p = document) => Array.from(p.querySelectorAll(s))
@@ -9,6 +13,60 @@ export const esc = (value) =>
     (j) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[j],
   )
 export const day = __DAY__
+let diary, tour, cycle=0, populating=false, latest='', receipt=null
+export function changeLanguage(next){
+  if (next===locale) return
+  locale=next;show()
+}
+export function observation(){return spec.reading?.() || ''}
+export function touchWork(){
+  if(!diary||populating)return
+  const next=spec.save(), stamp=JSON.stringify(next)
+  if(latest===stamp)return
+  if(diary.remember(next)){
+    receipt=null
+    latest=stamp
+    announce()
+  }
+}
+function updateButtons(){
+  for(const key of ['undo','redo']){
+    const el=$('[data-act="_'+key+'"]',home)
+    const off=key==='undo'?!diary.canUndo():!diary.canRedo()
+    if(el&&el.disabled!==off)el.disabled=off
+  }
+}
+function announce(){
+  updateButtons()
+  window.dispatchEvent(new CustomEvent('dd365:project',{cancelable:true,
+    detail:{channel:'project',dirty:diary.dirty(),confirm:receipt}}))
+}
+function scheduleRemember(ev){
+  if(populating||(!home.contains(ev.target)&&!sheet.contains(ev.target)))return
+  if((ev.type==='input'||ev.type==='keyup')&&ev.target.matches('input,textarea,[contenteditable]')){
+    clearTimeout(cycle);cycle=setTimeout(touchWork,380);return
+  }
+  // A native input can flush microtasks between capture and the subject handler.
+  // Sample after dispatch, once both event phases have completed.
+  clearTimeout(cycle);cycle=setTimeout(touchWork,0)
+}
+function restore(value,historyStep=false){
+  if(!value)return
+  tour.stop()
+  populating=true
+  try{
+    const keep=selected, start=spec.load(structuredClone(value),historyStep)||spec.start
+    show(historyStep&&spec.tabs().some(([code])=>code===keep)?keep:start)
+    if(!historyStep)diary.open(spec.save())
+    latest=JSON.stringify(spec.save())
+    receipt=null
+  } finally {populating=false;announce()}
+}
+function rewind(kind){
+  if(sheet.open)return
+  touchWork()
+  restore(diary[kind](),true)
+}
 // A link from the bilingual classroom pack may request English. The portal keeps
 // its own locale. Fragments stay in the browser and contain no work or identity.
 const offlineEnglish =
@@ -91,25 +149,27 @@ export function download(blob, name) {
   setTimeout(() => URL.revokeObjectURL(url), 30000)
 }
 export function saveState() {
-  const file = JSON.stringify({ format: 'DD365', version: 1, id: day, activity: spec.save() })
+  touchWork()
+  if (latest!==JSON.stringify(spec.save())){toast(tx('未能儲存這次更改，請檢查輸入。','Check your last edit before saving.'));return}
+  const request=diary.request(),file=request.text
   download(new Blob([file], { type: 'application/json' }), 'DD365-' + day + '.dd365')
-  toast(tx("kdbf2f1a0fb32"))
+  if(sheet.open)dismiss()
+  receipt=()=>{touchWork();if(!request.confirm())return false;receipt=null;announce();return true}
+  announce()
+  if(!diary.dirty())toast(tx('已要求下載。請在下載項目核對作品檔。','Check your downloads for the work file.'))
 }
 async function openFile(file) {
   if (!file) return
   try {
-    if (file.size > 2_500_000) throw Error()
-    const doc = JSON.parse(await file.text())
-    if (doc.format !== 'DD365' || doc.version !== 1 || doc.id !== day) throw Error()
-    const restored = spec.validate(doc.activity)
-    if (!restored) throw Error()
+    if(file.size>maxBytes)throw Error()
+    const restored=diary.read(await file.text())
     modal(
       tx("k5902114c52bf"),
       `<p>${tx("k636f4f38bd61")}</p><div class="actions">${btn('_save', tx("k97dd8d6de73f"), 'Download')}${btn('_close', tx("k1800e4dbf3b7"))}<button id="confirmLoad" class="solid" type="button">${tx("k454e67ce328c")}</button></div>`,
     )
     $('#confirmLoad').onclick = () => {
       dismiss()
-      show(spec.load(restored) || spec.start)
+      restore(restored)
       toast(tx("k4caa36f5d05c"))
     }
   } catch {
@@ -206,13 +266,21 @@ export function show(key = selected, top = false) {
     document.title = title() + ' · DD365 ' + day
   }
   const tabs = spec.tabs()
-  const helpText = tx("kef8921a9b938")
-  home.innerHTML = `<header class="studioHead">
-    <div class="signature"><span class="sign">${icon(spec.icon, 25)}</span><div><h1>${esc(title())}</h1><span>DD365 <i></i> ${day}</span></div></div>
-    <nav aria-label="${tx("kabe77e262114")}">${tabs.map(([value, text, glyph]) => btn('_tab:' + value, text, glyph, '', value === key ? 'aria-current="page"' : '')).join('')}</nav>
-    <div class="options">${btn('_help', helpText, 'BookOpen', 'outline help', `aria-label="${helpText}" title="${helpText}"`)}${btn('_export', tx("k003afa5c8d12"), 'Download', 'solid export')}${ib('_menu', tx("kdc927c5c41c8"), 'Menu', 'ghost')}</div>
-  </header><main id="workspace">${spec.render(key)}</main>`
+  const undo=diary?.canUndo()?'':'disabled',redo=diary?.canRedo()?'':'disabled'
+  const tabTitle=tx('活動','Activities'),saveLabel=tx('匯出','Export')
+  home.innerHTML=`<header class="studioHead">
+    <div class="nativeActions" style="display:none">
+    ${btn('_undo','Undo','','',undo)}${btn('_redo','Redo','','',redo)}
+    ${btn('_menu','Menu')}${btn('_tutorial','Walkthrough')}${btn('_save','Save')}${btn('_reset','Reset')}</div>
+  </header><div class="investigate">
+    <nav aria-label="${tabTitle}">${tabs.map(([value,text,glyph])=>btn('_tab:'+value,text,glyph,'',value===key?'aria-current="page"':'')).join('')}</nav>
+    <div class="subTools">${ib('_help',tx('活動說明及資料來源','About this activity and sources'),'Info','glass')}${btn('_export',saveLabel,'Download','solid export',`aria-label="${saveLabel}"`)}</div>
+  </div><main id="workspace">${spec.render(key)}</main>`
   spec.mount?.(key)
+  if(diary&&!populating){
+    updateButtons()
+    if(tour.active())tour.update()
+  }
   if (top) window.scrollTo(0, 0)
   else {
     const focus = ref
@@ -234,10 +302,20 @@ function action(e) {
     case '_close':
       dismiss()
       break
+    case '_undo':
+      rewind('undo')
+      break
+    case '_redo':
+      rewind('redo')
+      break
+    case '_tutorial':
+      tour.start()
+      break
     case '_help':
       help()
       break
     case '_tab':
+      tour.stop()
       if (spec.before?.(arg) !== false) show(arg, true)
       break
     case '_export':
@@ -282,5 +360,26 @@ export function run(activity) {
     const r = sheet.getBoundingClientRect()
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dismiss()
   })
-  show(spec.start)
+  const query=location.search,code=location.hash.slice(1)
+  const preset=spec.tabs().find(([key])=>key===code)?.[0]||spec.start
+  if(preset!==spec.start)spec.before?.(preset)
+  show(preset)
+  const first=spec.save()
+  latest=JSON.stringify(first)
+  diary=workbook(day,first,s=>spec.validate(s))
+  const stepLabel=()=>lessonProfile.tasks.find(x=>x.code===page())||lessonProfile.tasks[0]
+  tour=makeTour({home,task:stepLabel,en,esc,page})
+  for(const event of ['input','change','pointerup','keyup','click','focusout'])
+    document.addEventListener(event,scheduleRemember,true)
+  window.addEventListener('beforeunload',touchWork,true)
+  window.addEventListener('dd365:work-change',touchWork)
+  document.addEventListener('keydown',event=>{
+    if(sheet.open||event.defaultPrevented||event.isComposing||event.target.closest('textarea,input,select,[contenteditable]'))return
+    const key=event.key.toLowerCase()
+    if((event.ctrlKey||event.metaKey)&&!event.altKey&&(key==='z'||key==='y')){
+      event.preventDefault();rewind(key==='y'||event.shiftKey?'redo':'undo')
+    }
+  })
+  if(new URLSearchParams(query).get('tour')==='1' && !prepTime(query) && readStep(query)<0)
+    requestAnimationFrame(()=>tour.start())
 }

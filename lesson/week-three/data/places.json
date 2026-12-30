@@ -1,0 +1,938 @@
+[
+  {
+    "district":[
+      "油尖旺區",
+      "Yau Tsim Mong District"
+    ],
+    "area":[
+      "尖沙咀",
+      "Tsim Sha Tsui"
+    ],
+    "places":[
+      {
+        "zh":"前九廣鐵路鐘樓",
+        "en":"Former Kowloon-Canton Railway Clock Tower",
+        "kind":"clock",
+        "x":35515,
+        "y":17187,
+        "lng":114.169567,
+        "lat":22.293599,
+        "source":"前九廣鐵路鐘樓"
+      },
+      {
+        "zh":"香港太空館",
+        "en":"Hong Kong Space Museum",
+        "kind":"museum",
+        "x":35768,
+        "y":17258,
+        "lng":114.172022,
+        "lat":22.294241,
+        "source":"香港太空館"
+      },
+      {
+        "zh":"天星渡輪碼頭",
+        "en":"Star Ferry Pier",
+        "kind":"pier",
+        "x":35403,
+        "y":17178,
+        "lng":114.16848,
+        "lat":22.293518,
+        "source":"天星渡輪碼頭"
+      },
+      {
+        "zh":"半島酒店",
+        "en":"The Peninsula",
+        "kind":"hotel",
+        "x":35741,
+        "y":17385,
+        "lng":114.17176,
+        "lat":22.295388,
+        "source":"半島酒店"
+      }
+    ]
+  },
+  {
+    "district":[
+      "灣仔區",
+      "Wan Chai District"
+    ],
+    "area":[
+      "銅鑼灣",
+      "Causeway Bay"
+    ],
+    "places":[
+      {
+        "zh":"維多利亞公園",
+        "en":"Victoria Park",
+        "kind":"park",
+        "x":37438,
+        "y":15960,
+        "lng":114.188227,
+        "lat":22.282519,
+        "source":"維多利亞公園"
+      },
+      {
+        "zh":"香港中央圖書館",
+        "en":"Hong Kong Central Library",
+        "kind":"library",
+        "x":37586,
+        "y":15671,
+        "lng":114.189663,
+        "lat":22.279909,
+        "source":"香港中央圖書館"
+      },
+      {
+        "zh":"銅鑼灣消防局",
+        "en":"Tung Lo Wan Fire Station",
+        "kind":"fire",
+        "x":37646,
+        "y":16286,
+        "lng":114.190246,
+        "lat":22.285462,
+        "source":"銅鑼灣消防局"
+      },
+      {
+        "zh":"聖保祿醫院",
+        "en":"St. Paul's Hospital",
+        "kind":"medical",
+        "x":37409,
+        "y":15405,
+        "lng":114.187946,
+        "lat":22.277507,
+        "source":"聖保祿醫院"
+      }
+    ]
+  },
+  {
+    "district":[
+      "沙田區",
+      "Sha Tin District"
+    ],
+    "area":[
+      "沙田",
+      "Sha Tin"
+    ],
+    "places":[
+      {
+        "zh":"沙田公園",
+        "en":"Sha Tin Park",
+        "kind":"park",
+        "x":37387,
+        "y":26556,
+        "lng":114.18774,
+        "lat":22.378207,
+        "source":"沙田公園"
+      },
+      {
+        "zh":"香港文化博物館",
+        "en":"Hong Kong Heritage Museum",
+        "kind":"museum",
+        "x":37171,
+        "y":26380,
+        "lng":114.185642,
+        "lat":22.376618,
+        "source":"香港文化博物館"
+      },
+      {
+        "zh":"沙田大會堂",
+        "en":"Sha Tin Town Hall",
+        "kind":"theatre",
+        "x":37605,
+        "y":26888,
+        "lng":114.189857,
+        "lat":22.381205,
+        "source":"沙田大會堂"
+      },
+      {
+        "zh":"沙田圍站",
+        "en":"Sha Tin Wai Station",
+        "kind":"rail",
+        "x":38142,
+        "y":26426,
+        "lng":114.195071,
+        "lat":22.377032,
+        "source":"沙田圍站"
+      }
+    ]
+  },
+  {
+    "district":[
+      "離島區",
+      "Islands District"
+    ],
+    "area":[
+      "東涌",
+      "Tung Chung"
+    ],
+    "places":[
+      {
+        "zh":"東涌站",
+        "en":"Tung Chung Station",
+        "kind":"rail",
+        "x":11979,
+        "y":16705,
+        "lng":113.941177,
+        "lat":22.289076,
+        "source":"東涌站"
+      },
+      {
+        "zh":"東涌郵政局",
+        "en":"Tung Chung Post Office",
+        "kind":"mail",
+        "x":11790,
+        "y":16715,
+        "lng":113.939343,
+        "lat":22.289163,
+        "source":"東涌郵政局"
+      },
+      {
+        "zh":"東涌公共圖書館",
+        "en":"Tung Chung Public Library",
+        "kind":"library",
+        "x":12296,
+        "y":16869,
+        "lng":113.944251,
+        "lat":22.290561,
+        "source":"東涌公共圖書館"
+      },
+      {
+        "zh":"東涌消防局暨救護站",
+        "en":"Tung Chung Fire Station-cum-Ambulance Depot",
+        "kind":"fire",
+        "x":12036,
+        "y":16284,
+        "lng":113.941737,
+        "lat":22.285275,
+        "source":"東涌消防局暨救護站"
+      }
+    ]
+  },
+  {
+    "district":[
+      "中西區",
+      "Central and Western District"
+    ],
+    "area":[
+      "中環",
+      "Central"
+    ],
+    "places":[
+      {
+        "zh":"中環站",
+        "en":"Central Station",
+        "kind":"rail",
+        "x":34484,
+        "y":15810,
+        "lng":114.159564,
+        "lat":22.281164,
+        "source":"港鐵中環站"
+      },
+      {
+        "zh":"中環街市",
+        "en":"Central Market",
+        "kind":"heritage",
+        "x":34060,
+        "y":16130,
+        "lng":114.155449,
+        "lat":22.284053,
+        "source":"中環街市"
+      },
+      {
+        "zh":"香港大會堂",
+        "en":"Hong Kong City Hall",
+        "kind":"theatre",
+        "x":34660,
+        "y":15908,
+        "lng":114.161271,
+        "lat":22.282049,
+        "source":"大會堂"
+      },
+      {
+        "zh":"中區消防局",
+        "en":"Central Fire Station",
+        "kind":"fire",
+        "x":34686,
+        "y":15487,
+        "lng":114.161524,
+        "lat":22.278247,
+        "source":"中區消防局"
+      }
+    ]
+  },
+  {
+    "district":[
+      "九龍城區",
+      "Kowloon City District"
+    ],
+    "area":[
+      "何文田",
+      "Ho Man Tin"
+    ],
+    "places":[
+      {
+        "zh":"何文田政府合署",
+        "en":"Ho Man Tin Government Offices",
+        "kind":"civic",
+        "x":36603,
+        "y":19514,
+        "lng":114.180126,
+        "lat":22.314614,
+        "source":"何文田政府合署"
+      },
+      {
+        "zh":"愛民街市",
+        "en":"Oi Man Market",
+        "kind":"market",
+        "x":36442,
+        "y":19352,
+        "lng":114.178563,
+        "lat":22.313151,
+        "source":"愛民街市"
+      },
+      {
+        "zh":"何文田體育館",
+        "en":"Ho Man Tin Sports Centre",
+        "kind":"sport",
+        "x":36700,
+        "y":19183,
+        "lng":114.181067,
+        "lat":22.311625,
+        "source":"何文田體育館"
+      },
+      {
+        "zh":"高山劇場",
+        "en":"Ko Shan Theatre",
+        "kind":"theatre",
+        "x":37147,
+        "y":19466,
+        "lng":114.185406,
+        "lat":22.31418,
+        "source":"高山劇場"
+      }
+    ]
+  },
+  {
+    "district":[
+      "大埔區",
+      "Tai Po District"
+    ],
+    "area":[
+      "大埔墟",
+      "Tai Po Market"
+    ],
+    "places":[
+      {
+        "zh":"大埔消防局",
+        "en":"Tai Po Fire Station",
+        "kind":"fire",
+        "x":35006,
+        "y":34650,
+        "lng":114.164614,
+        "lat":22.451299,
+        "source":"大埔消防局"
+      },
+      {
+        "zh":"香港鐵路博物館",
+        "en":"Hong Kong Railway Museum",
+        "kind":"museum",
+        "x":34930,
+        "y":34307,
+        "lng":114.163876,
+        "lat":22.448202,
+        "source":"香港鐵路博物館"
+      },
+      {
+        "zh":"大埔文娛中心",
+        "en":"Tai Po Civic Centre",
+        "kind":"theatre",
+        "x":35353,
+        "y":34712,
+        "lng":114.167985,
+        "lat":22.45186,
+        "source":"大埔文娛中心"
+      },
+      {
+        "zh":"大埔體育館",
+        "en":"Tai Po Sports Centre",
+        "kind":"sport",
+        "x":35038,
+        "y":35104,
+        "lng":114.164924,
+        "lat":22.455399,
+        "source":"大埔體育館"
+      }
+    ]
+  },
+  {
+    "district":[
+      "東區",
+      "Eastern District"
+    ],
+    "area":[
+      "柴灣",
+      "Chai Wan"
+    ],
+    "places":[
+      {
+        "zh":"柴灣公園",
+        "en":"Chai Wan Park",
+        "kind":"park",
+        "x":42603,
+        "y":14284,
+        "lng":114.238339,
+        "lat":22.267372,
+        "source":"柴灣公園"
+      },
+      {
+        "zh":"柴灣站",
+        "en":"Chai Wan Station",
+        "kind":"rail",
+        "x":42472,
+        "y":13960,
+        "lng":114.237067,
+        "lat":22.264447,
+        "source":"柴灣站"
+      },
+      {
+        "zh":"柴灣郵政局",
+        "en":"Chai Wan Post Office",
+        "kind":"mail",
+        "x":42910,
+        "y":14033,
+        "lng":114.241316,
+        "lat":22.265104,
+        "source":"柴灣郵政局"
+      },
+      {
+        "zh":"柴灣消防局",
+        "en":"Chai Wan Fire Station",
+        "kind":"fire",
+        "x":43122,
+        "y":14262,
+        "lng":114.243374,
+        "lat":22.267171,
+        "source":"柴灣消防局"
+      }
+    ]
+  },
+  {
+    "district":[
+      "深水埗區",
+      "Sham Shui Po District"
+    ],
+    "area":[
+      "石硤尾",
+      "Shek Kip Mei"
+    ],
+    "places":[
+      {
+        "zh":"石硤尾公園",
+        "en":"Shek Kip Mei Park",
+        "kind":"park",
+        "x":35492,
+        "y":21834,
+        "lng":114.169342,
+        "lat":22.335565,
+        "source":"石硤尾公園"
+      },
+      {
+        "zh":"石硤尾消防局",
+        "en":"Shek Kip Mei Fire Station",
+        "kind":"fire",
+        "x":35243,
+        "y":22214,
+        "lng":114.166924,
+        "lat":22.338996,
+        "source":"石硤尾消防局"
+      },
+      {
+        "zh":"賽馬會創意藝術中心",
+        "en":"Jockey Club Creative Arts Centre",
+        "kind":"arts",
+        "x":35115,
+        "y":21739,
+        "lng":114.165682,
+        "lat":22.334707,
+        "source":"賽馬會創意藝術中心"
+      },
+      {
+        "zh":"石硤尾站",
+        "en":"Shek Kip Mei Station",
+        "kind":"rail",
+        "x":35440,
+        "y":21374,
+        "lng":114.168837,
+        "lat":22.331411,
+        "source":"港鐵石硤尾站"
+      }
+    ]
+  },
+  {
+    "district":[
+      "荃灣區",
+      "Tsuen Wan District"
+    ],
+    "area":[
+      "荃灣",
+      "Tsuen Wan"
+    ],
+    "places":[
+      {
+        "zh":"荃灣街市",
+        "en":"Tsuen Wan Market",
+        "kind":"market",
+        "x":30118,
+        "y":25798,
+        "lng":114.117161,
+        "lat":22.371351,
+        "source":"荃灣街市"
+      },
+      {
+        "zh":"三棟屋博物館",
+        "en":"Sam Tung Uk Museum",
+        "kind":"museum",
+        "x":30432,
+        "y":25865,
+        "lng":114.120209,
+        "lat":22.371957,
+        "source":"三棟屋博物館"
+      },
+      {
+        "zh":"荃灣大會堂",
+        "en":"Tsuen Wan Town Hall",
+        "kind":"theatre",
+        "x":29664,
+        "y":25737,
+        "lng":114.112753,
+        "lat":22.370798,
+        "source":"荃灣大會堂"
+      },
+      {
+        "zh":"荃灣公共圖書館",
+        "en":"Tsuen Wan Public Library",
+        "kind":"library",
+        "x":29957,
+        "y":26122,
+        "lng":114.115596,
+        "lat":22.374276,
+        "source":"荃灣公共圖書館"
+      }
+    ]
+  },
+  {
+    "district":[
+      "北區",
+      "North District"
+    ],
+    "area":[
+      "上水",
+      "Sheung Shui"
+    ],
+    "places":[
+      {
+        "zh":"石湖墟郵政局",
+        "en":"Shek Wu Hui Post Office",
+        "kind":"mail",
+        "x":31085,
+        "y":40474,
+        "lng":114.126502,
+        "lat":22.503885,
+        "source":"石湖墟郵政局"
+      },
+      {
+        "zh":"上水消防局",
+        "en":"Sheung Shui Fire Station",
+        "kind":"fire",
+        "x":31170,
+        "y":41066,
+        "lng":114.127326,
+        "lat":22.509231,
+        "source":"上水消防局"
+      },
+      {
+        "zh":"上水站",
+        "en":"Sheung Shui Station",
+        "kind":"rail",
+        "x":31234,
+        "y":40177,
+        "lng":114.127951,
+        "lat":22.501204,
+        "source":"上水站"
+      },
+      {
+        "zh":"北區運動場",
+        "en":"North District Sports Ground",
+        "kind":"sport",
+        "x":31436,
+        "y":40739,
+        "lng":114.129912,
+        "lat":22.506279,
+        "source":"北區運動場"
+      }
+    ]
+  },
+  {
+    "district":[
+      "南區",
+      "Southern District"
+    ],
+    "area":[
+      "黃竹坑",
+      "Wong Chuk Hang"
+    ],
+    "places":[
+      {
+        "zh":"黃竹坑體育館",
+        "en":"Wong Chuk Hang Sports Centre",
+        "kind":"sport",
+        "x":35908,
+        "y":12314,
+        "lng":114.173382,
+        "lat":22.249593,
+        "source":"黃竹坑體育館"
+      },
+      {
+        "zh":"香港仔運動場",
+        "en":"Aberdeen Sports Ground",
+        "kind":"sport",
+        "x":35695,
+        "y":12230,
+        "lng":114.171316,
+        "lat":22.248835,
+        "source":"香港仔運動場"
+      },
+      {
+        "zh":"葛量洪醫院",
+        "en":"Grantham Hospital",
+        "kind":"medical",
+        "x":35966,
+        "y":12540,
+        "lng":114.173945,
+        "lat":22.251634,
+        "source":"葛量洪醫院"
+      },
+      {
+        "zh":"海洋公園站",
+        "en":"Ocean Park Station",
+        "kind":"rail",
+        "x":35997,
+        "y":12210,
+        "lng":114.174245,
+        "lat":22.248654,
+        "source":"海洋公園站"
+      }
+    ]
+  },
+  {
+    "district":[
+      "觀塘區",
+      "Kwun Tong District"
+    ],
+    "area":[
+      "九龍灣",
+      "Kowloon Bay"
+    ],
+    "places":[
+      {
+        "zh":"九龍灣站",
+        "en":"Kowloon Bay Station",
+        "kind":"rail",
+        "x":40100,
+        "y":20498,
+        "lng":114.214069,
+        "lat":22.323496,
+        "source":"九龍灣站"
+      },
+      {
+        "zh":"九龍灣體育館",
+        "en":"Kowloon Bay Sports Centre",
+        "kind":"sport",
+        "x":39825,
+        "y":20870,
+        "lng":114.2114,
+        "lat":22.326856,
+        "source":"九龍灣體育館"
+      },
+      {
+        "zh":"佐敦谷游泳池",
+        "en":"Jordan Valley Swimming Pool",
+        "kind":"pool",
+        "x":40641,
+        "y":20576,
+        "lng":114.21932,
+        "lat":22.324199,
+        "source":"佐敦谷游泳池"
+      },
+      {
+        "zh":"牛頭角公共圖書館",
+        "en":"Ngau Tau Kok Public Library",
+        "kind":"library",
+        "x":40314,
+        "y":20228,
+        "lng":114.216145,
+        "lat":22.321057,
+        "source":"牛頭角公共圖書館"
+      }
+    ]
+  },
+  {
+    "district":[
+      "葵青區",
+      "Kwai Tsing District"
+    ],
+    "area":[
+      "葵芳",
+      "Kwai Fong"
+    ],
+    "places":[
+      {
+        "zh":"新都會廣場",
+        "en":"Metroplaza",
+        "kind":"mall",
+        "x":31094,
+        "y":24275,
+        "lng":114.126642,
+        "lat":22.357601,
+        "source":"新都會廣場"
+      },
+      {
+        "zh":"葵青劇院",
+        "en":"Kwai Tsing Theatre",
+        "kind":"theatre",
+        "x":31036,
+        "y":24188,
+        "lng":114.126079,
+        "lat":22.356815,
+        "source":"葵青劇院"
+      },
+      {
+        "zh":"葵涌運動場",
+        "en":"Kwai Chung Sports Ground",
+        "kind":"sport",
+        "x":30971,
+        "y":24456,
+        "lng":114.125447,
+        "lat":22.359235,
+        "source":"葵涌運動場"
+      },
+      {
+        "zh":"葵芳站",
+        "en":"Kwai Fong Station",
+        "kind":"rail",
+        "x":31206,
+        "y":24176,
+        "lng":114.12773,
+        "lat":22.356707,
+        "source":"葵芳站"
+      }
+    ]
+  },
+  {
+    "district":[
+      "西貢區",
+      "Sai Kung District"
+    ],
+    "area":[
+      "西貢市",
+      "Sai Kung Town"
+    ],
+    "places":[
+      {
+        "zh":"西貢政府合署",
+        "en":"Sai Kung Government Offices",
+        "kind":"civic",
+        "x":46107,
+        "y":26986,
+        "lng":114.272414,
+        "lat":22.382062,
+        "source":"西貢政府合署"
+      },
+      {
+        "zh":"西貢街市",
+        "en":"Sai Kung Market",
+        "kind":"market",
+        "x":46076,
+        "y":26819,
+        "lng":114.272112,
+        "lat":22.380554,
+        "source":"西貢街市"
+      },
+      {
+        "zh":"西貢賽馬會大會堂",
+        "en":"The Sai Kung Jockey Club Town Hall",
+        "kind":"community",
+        "x":45988,
+        "y":27088,
+        "lng":114.271259,
+        "lat":22.382984,
+        "source":"西貢賽馬會大會堂"
+      },
+      {
+        "zh":"西貢警署",
+        "en":"Sai Kung Police Station",
+        "kind":"police",
+        "x":46084,
+        "y":27162,
+        "lng":114.272192,
+        "lat":22.383652,
+        "source":"西貢警署"
+      }
+    ]
+  },
+  {
+    "district":[
+      "黃大仙區",
+      "Wong Tai Sin District"
+    ],
+    "area":[
+      "鑽石山",
+      "Diamond Hill"
+    ],
+    "places":[
+      {
+        "zh":"中國木結構建築藝術館",
+        "en":"Chinese Timber Architecture Gallery",
+        "kind":"museum",
+        "x":39080,
+        "y":22303,
+        "lng":114.204172,
+        "lat":22.339798,
+        "source":"中國木結構建築藝術館"
+      },
+      {
+        "zh":"荷里活廣場",
+        "en":"Plaza Hollywood",
+        "kind":"mall",
+        "x":38887,
+        "y":22376,
+        "lng":114.202298,
+        "lat":22.340457,
+        "source":"荷里活廣場"
+      },
+      {
+        "zh":"志蓮淨苑",
+        "en":"Chi Lin Nunnery",
+        "kind":"temple",
+        "x":39172,
+        "y":22402,
+        "lng":114.205065,
+        "lat":22.340692,
+        "source":"志蓮淨苑"
+      },
+      {
+        "zh":"斧山道游泳池",
+        "en":"Hammer Hill Road Swimming Pool",
+        "kind":"pool",
+        "x":39335,
+        "y":22062,
+        "lng":114.206646,
+        "lat":22.337621,
+        "source":"斧山道游泳池"
+      }
+    ]
+  },
+  {
+    "district":[
+      "屯門區",
+      "Tuen Mun District"
+    ],
+    "area":[
+      "屯門",
+      "Tuen Mun"
+    ],
+    "places":[
+      {
+        "zh":"屯門公園",
+        "en":"Tuen Mun Park",
+        "kind":"park",
+        "x":15373,
+        "y":27877,
+        "lng":113.973966,
+        "lat":22.390009,
+        "source":"屯門公園"
+      },
+      {
+        "zh":"屯門站",
+        "en":"Tuen Mun Station",
+        "kind":"rail",
+        "x":15280,
+        "y":28405,
+        "lng":113.973056,
+        "lat":22.394776,
+        "source":"屯門站"
+      },
+      {
+        "zh":"屯門大會堂",
+        "en":"Tuen Mun Town Hall",
+        "kind":"theatre",
+        "x":15658,
+        "y":28076,
+        "lng":113.976731,
+        "lat":22.39181,
+        "source":"屯門大會堂"
+      },
+      {
+        "zh":"友愛體育館",
+        "en":"Yau Oi Sports Centre",
+        "kind":"sport",
+        "x":15154,
+        "y":27369,
+        "lng":113.971846,
+        "lat":22.385419,
+        "source":"友愛體育館"
+      }
+    ]
+  },
+  {
+    "district":[
+      "元朗區",
+      "Yuen Long District"
+    ],
+    "area":[
+      "天水圍",
+      "Tin Shui Wai"
+    ],
+    "places":[
+      {
+        "zh":"天水圍公園",
+        "en":"Tin Shui Wai Park",
+        "kind":"park",
+        "x":18223,
+        "y":35308,
+        "lng":114.001558,
+        "lat":22.457147,
+        "source":"天水圍公園"
+      },
+      {
+        "zh":"天水圍醫院",
+        "en":"Tin Shui Wai Hospital",
+        "kind":"medical",
+        "x":17603,
+        "y":35452,
+        "lng":113.995533,
+        "lat":22.45844,
+        "source":"天水圍醫院"
+      },
+      {
+        "zh":"天水圍體育館",
+        "en":"Tin Shui Wai Sports Centre",
+        "kind":"sport",
+        "x":18745,
+        "y":35071,
+        "lng":114.006632,
+        "lat":22.455012,
+        "source":"天水圍體育館"
+      },
+      {
+        "zh":"天水圍消防局",
+        "en":"Tin Shui Wai Fire Station",
+        "kind":"fire",
+        "x":18256,
+        "y":34554,
+        "lng":114.001887,
+        "lat":22.450338,
+        "source":"天水圍消防局"
+      }
+    ]
+  }
+]

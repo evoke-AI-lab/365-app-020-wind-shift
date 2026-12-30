@@ -12,6 +12,7 @@
     "build": "node scripts/prepare.mjs && next build",
     "start": "node scripts/start.mjs",
     "test": "node scripts/prepare.mjs && vitest run",
+    "setup:deploy": "node scripts/setup-deploy.mjs",
     "lesson": "node scripts/prepare.mjs"
   },
   "pnpm": {
@@ -26,8 +27,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "server-only": "0.0.1",
-    "fflate": "0.8.4",
-    "qrcode-generator": "2.0.4"
+    "fflate": "0.8.4"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.3.5",
@@ -37,7 +37,8 @@
     "tailwindcss": "4.3.5",
     "typescript": "5.9.3",
     "vitest": "4.1.12",
+    "@next/env": "16.5.3",
     "esbuild": "0.28.2",
-    "@next/env": "16.5.3"
+    "qrcode-generator": "2.0.4"
   }
 }

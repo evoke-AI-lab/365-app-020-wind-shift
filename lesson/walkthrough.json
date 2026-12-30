@@ -1,0 +1,5 @@
+{
+  "play": ["#keyTray", "#streetMap", "#mission"],
+  "atlas": ["#islands", "#districts", "#districtCard"],
+  "collection": ["#symbolBook", "#albumCards", "#albumFocus"]
+}

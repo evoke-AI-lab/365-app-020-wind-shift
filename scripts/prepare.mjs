@@ -36,7 +36,7 @@ for (const view of views) {
   const result = await build({
     ...options, platform:'browser',format:'iife',bundle:true,write:false,
     entryPoints:[localFile(entry)],
-    loader:{'.deflate':'base64','.webp':'dataurl','.jpg':'dataurl','.png':'dataurl','.mp3':'base64'},
+    loader:{'.deflate':'base64','.mp3':'base64','.webp':'dataurl','.jpg':'dataurl','.png':'dataurl'},
     define:Object.fromEntries(Object.entries(definitions).map(([name,value])=>[name,JSON.stringify(value)])),
   })
   const code = result.outputFiles[0].text
@@ -51,6 +51,5 @@ for (const view of views) {
 for (const file of readdirSync(output)) {
   if (/^[a-z][a-z0-9-]*\.(?:js|css)$/.test(file) && !known.has(file.split('.')[0])) rmSync(output+'/'+file)
 }
-cpSync('lesson/mark.svg',output+'/mark.svg')
+cpSync('lesson/resources/app-icon.svg',output+'/mark.svg')
 if(existsSync('lesson/resources')) cpSync('lesson/resources',output+'/resources',{recursive:true})
-
