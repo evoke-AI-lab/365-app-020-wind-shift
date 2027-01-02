@@ -42,5 +42,43 @@
   "languages": [
     "zh",
     "en"
-  ]
+  ],
+  "guide": {
+    "search": {
+      "zh-HK": [
+        "香港十八區",
+        "地圖閱讀",
+        "方格座標",
+        "公共設施",
+        "城市規劃",
+        "路線",
+        "地標"
+      ],
+      "en": [
+        "Hong Kong districts",
+        "map reading",
+        "grid references",
+        "public facilities",
+        "routes",
+        "landmarks",
+        "urban planning"
+      ]
+    },
+    "classroom": {
+      "zh-HK": "從尖沙咀海旁開始。請一人選一個地標，另一人憑地圖說明方向和鄰近設施。試用方格座標找天水圍醫院 0105 或西貢警署 0306，交換角色核對。\n\n安排一條三站空中遊程，請同伴先按口述在紙上標出各站，再對照模擬路線，指出哪一句方向提示最有用。",
+      "en": "Start on the Tsim Sha Tsui waterfront. One learner picks a landmark and a partner describes its direction and nearby services. Try locating Tin Shui Wai Hospital at 0105 or Sai Kung Police Station at 0306. Swap roles and check.\n\nPlan a three-stop flight. Ask a partner to mark each stop from oral directions, then compare the sketch with the simulated journey."
+    },
+    "faq": [
+      {
+        "question": {
+          "zh-HK": "救護車的行駛時間可以用來估算真實車程嗎？",
+          "en": "Can we use an ambulance journey in the game to predict real travel time?"
+        },
+        "answer": {
+          "zh-HK": "遊戲用模擬車程展示設施和街道的關係。課堂上可比較位置和方向，實際交通時間要另外查證。",
+          "en": "The simulated journey illustrates how facilities and streets connect. Use it to compare locations and directions. Real travel times require separate evidence."
+        }
+      }
+    ]
+  }
 }

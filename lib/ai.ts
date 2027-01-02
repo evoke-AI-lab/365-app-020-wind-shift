@@ -29,9 +29,15 @@ export class AiError extends Error {
   }
 }
 
-export type ChatMessage = { role: 'system' | 'user' | 'assistant'; content: string }
+/**
+ * A part of what a user sends: a text, or a picture as `data:image/jpeg;base64,…` (PNG, JPEG, WebP or GIF). The portal refuses
+ * a web address. `low` is a glance, `high` reads a page of a book, and only `original` keeps small print: it costs up to ten
+ * times as much. lib/files/ makes these parts from any file.
+ */
+export type ContentPart = { type: 'text'; text: string } | { type: 'image_url'; image_url: { url: string; detail: 'low' | 'high' | 'original' } }
+export type ChatMessage = { role: 'system' | 'user' | 'assistant'; content: string | ContentPart[] }
 
-/** Both are required, because each answer costs the user something. */
+/** `maxTokens` and `signal` are required, because each answer costs the user something. */
 type Options = {
   /**
    * The longest answer, in tokens. Sent as `max_completion_tokens`, because newer OpenAI models refuse the old `max_tokens`. A
@@ -45,15 +51,22 @@ type Options = {
    * keeps a call cheap there.
    */
   signal: AbortSignal
+  /**
+   * The model to ask the portal for, by the portal's name for it. The app gets it when a super admin has ticked it for this app
+   * and it is switched on; otherwise the app's default in the portal, or else the portal's. The app is not told which model
+   * answered: `streamChat` gives the text, `chatJson` what `read` returns. An empty string counts as not given. Standalone it is
+   * not looked at: `AI_MODEL` decides there, because the portal's names mean nothing to another provider.
+   */
+  model?: string
 }
 
 /**
  * Ask the AI and get its answer as a stream of UTF-8 text, as it is written. Throws `AiError`. Cancelling the stream, or
  * aborting `signal`, ends the call.
  */
-export async function streamChat(user: AppUser, messages: ChatMessage[], { maxTokens, signal }: Options): Promise<ReadableStream<Uint8Array>> {
+export async function streamChat(user: AppUser, messages: ChatMessage[], { maxTokens, signal, model }: Options): Promise<ReadableStream<Uint8Array>> {
   const cancelled = new AbortController()
-  const res = await callAi(user, { messages, stream: true }, { maxTokens, signal: AbortSignal.any([signal, cancelled.signal]) })
+  const res = await callAi(user, { messages, stream: true }, { maxTokens, model, signal: AbortSignal.any([signal, cancelled.signal]) })
   if (!res.body) throw new AiError('upstream_error', 'The AI service answered without a body.')
 
   const reader = res.body.pipeThrough(sseToText()).getReader()
@@ -109,17 +122,17 @@ const parseJson = (text: unknown): unknown => {
 
 /**
  * The one place that calls an AI service. Under the portal that is the portal's AI gateway, with the user's identity token: the
- * portal chooses the model, holds the key and counts the use. Standalone it is your own OpenAI-compatible service (AI_BASE_URL,
- * AI_API_KEY, AI_MODEL). Gives an answer that is ok, or throws `AiError`.
+ * portal decides the model (a call may name one), holds the key and counts the use. Standalone it is your own
+ * OpenAI-compatible service (AI_BASE_URL, AI_API_KEY, AI_MODEL). Gives an answer that is ok, or throws `AiError`.
  */
-async function callAi(user: AppUser, body: { messages: ChatMessage[]; stream: boolean; response_format?: object }, { maxTokens, signal }: Options): Promise<Response> {
-  const { url, key, own } = target(user)
+async function callAi(user: AppUser, body: { messages: ChatMessage[]; stream: boolean; response_format?: object }, { maxTokens, signal, model }: Options): Promise<Response> {
+  const { url, key, own, detail } = target(user)
   let res: Response
   try {
     res = await fetch(url, {
       method: 'POST',
       headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
-      body: JSON.stringify({ ...own, ...body, max_completion_tokens: maxTokens }),
+      body: JSON.stringify({ ...(own ?? (model ? { model } : {})), ...body, messages: withDetail(body.messages, detail), max_completion_tokens: maxTokens }),
       signal,
       cache: 'no-store',
     })
@@ -148,8 +161,18 @@ export async function getBalance(user: AppUser): Promise<{ leftPercent: number }
   }
 }
 
-/** `own`: what a service of one's own has to be told, standalone only. The portal decides these itself. */
-type Target = { url: string; key: string; own?: { model: string; reasoning_effort?: string } }
+/**
+ * `own`: what a service of one's own has to be told, and `detail`: the one it knows. Standalone only: under the portal it
+ * decides these itself, but a call may name a model.
+ */
+type Target = { url: string; key: string; own?: { model: string; reasoning_effort?: string }; detail?: string }
+
+/** Every picture with this `detail`, for a service that does not know `original`. */
+function withDetail(messages: ChatMessage[], detail?: string): object[] {
+  if (!detail) return messages
+  const part = (p: ContentPart) => (p.type === 'image_url' ? { ...p, image_url: { ...p.image_url, detail } } : p)
+  return messages.map((m) => (typeof m.content === 'string' ? m : { ...m, content: m.content.map(part) }))
+}
 
 function target(user: AppUser): Target {
   const mode = getMode()
@@ -170,7 +193,7 @@ function target(user: AppUser): Target {
   }
   const effort = process.env.AI_REASONING_EFFORT?.trim()
   const own = { model: env.AI_MODEL!, ...(effort && { reasoning_effort: effort }) }
-  return { url: `${env.AI_BASE_URL!.replace(/\/+$/, '')}/chat/completions`, key: env.AI_API_KEY!, own }
+  return { url: `${env.AI_BASE_URL!.replace(/\/+$/, '')}/chat/completions`, key: env.AI_API_KEY!, own, detail: process.env.AI_PICTURE_DETAIL?.trim() }
 }
 
 /** Never copies the provider's own message: some providers repeat part of the key in it. */
@@ -178,6 +201,10 @@ async function toAiError(res: Response, standalone: boolean): Promise<AiError> {
   const body = await res.json().catch(() => null)
   if (standalone) {
     if (res.status === 401 || res.status === 403) return new AiError('upstream_error', `The AI provider rejected AI_API_KEY (HTTP ${res.status}).`)
+    // OpenAI has the last two for what is more than the model takes, or more than the account may send in a whole minute.
+    if (res.status === 413 || body?.error?.code === 'context_length_exceeded' || (res.status === 429 && /^Request too large/.test(body?.error?.message))) {
+      return new AiError('request_too_large', `The AI provider takes less than this at once (HTTP ${res.status}).`)
+    }
     if (res.status === 429) return new AiError('rate_limited', 'The AI provider answered 429 (rate limit or quota).')
     return new AiError('upstream_error', `The AI provider answered HTTP ${res.status}.`)
   }

@@ -79,12 +79,12 @@ export function notebook({key, codes, initial, valid}) {
     changed()
     return true
   }
-  function open(text, expectedRevision) {
+  function open(text, expectedRevision, fromFile = true) {
     if (expectedRevision!==revision) return false
     const loaded=read(text)
     undo.length=redo.length=0
     state=loaded
-    baseline=encode(state)
+    if (fromFile) baseline=encode(state)
     changed()
     return true
   }

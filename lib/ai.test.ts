@@ -83,6 +83,26 @@ describe('streamChat', () => {
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
+  it('portal mode asks for the model that the app names, and for none when it names none or an empty one', async () => {
+    portalMode()
+    const sent = async (opts: { model?: string }) => {
+      fetchMock.mockReset().mockResolvedValue(sse(['data: [DONE]\n\n']))
+      await readAll(await streamChat(portalUser, hello, { ...limits, ...opts }))
+      return sentBody()
+    }
+    const unnamed = { messages: hello, stream: true, max_completion_tokens: 50 }
+    expect(await sent({ model: 'gpt-6-luna' })).toEqual({ model: 'gpt-6-luna', ...unnamed })
+    expect(await sent({})).toEqual(unnamed)
+    expect(await sent({ model: '' })).toEqual(unnamed)
+  })
+
+  it('standalone mode asks for AI_MODEL, whatever model the app names', async () => {
+    standaloneMode()
+    fetchMock.mockResolvedValue(sse(['data: [DONE]\n\n']))
+    await readAll(await streamChat(localUser, hello, { ...limits, model: 'gpt-6-luna' }))
+    expect(sentBody()).toEqual({ model: 'mock-1', messages: hello, stream: true, max_completion_tokens: 50 })
+  })
+
   it('standalone mode calls AI_BASE_URL with AI_API_KEY and AI_MODEL', async () => {
     standaloneMode()
     fetchMock.mockResolvedValue(sse(['data: [DONE]\n\n']))
@@ -100,6 +120,22 @@ describe('streamChat', () => {
     fetchMock.mockResolvedValue(sse(['data: [DONE]\n\n']))
     await readAll(await streamChat(localUser, hello, limits))
     expect(sentBody()).toEqual({ model: 'mock-1', reasoning_effort: 'none', messages: hello, stream: true, max_completion_tokens: 50 })
+  })
+
+  it('sends pictures as they are, and with the detail that a service of one\'s own knows when it is set', async () => {
+    const image_url = { url: 'data:image/png;base64,AAAA', detail: 'original' as const }
+    const messages = [{ role: 'user' as const, content: [{ type: 'text' as const, text: 'File 1' }, { type: 'image_url' as const, image_url }] }]
+    const sent = async () => {
+      fetchMock.mockReset().mockResolvedValue(sse(['data: [DONE]\n\n']))
+      await readAll(await streamChat(process.env.PORTAL_URL ? portalUser : localUser, messages, limits))
+      return sentBody().messages
+    }
+    standaloneMode()
+    expect(await sent()).toEqual(messages)
+    vi.stubEnv('AI_PICTURE_DETAIL', 'high')
+    expect(await sent()).toEqual([{ role: 'user', content: [{ type: 'text', text: 'File 1' }, { type: 'image_url', image_url: { ...image_url, detail: 'high' } }] }])
+    portalMode()
+    expect(await sent()).toEqual(messages)
   })
 
   it('turns SSE chunks into plain text and stops at [DONE]', async () => {
@@ -176,6 +212,18 @@ describe('streamChat', () => {
     await expect(streamChat(localUser, hello, limits)).rejects.toMatchObject({ code: 'upstream_error' })
   })
 
+  it('standalone: what is too much for the model, or for a minute of the account, is request_too_large, so that files go in smaller parts', async () => {
+    standaloneMode()
+    for (const [status, error] of [
+      [413, {}],
+      [400, { code: 'context_length_exceeded' }],
+      [429, { code: 'rate_limit_exceeded', message: 'Request too large for mock-1 on tokens per min (TPM): Limit 200000, Requested 250000.' }],
+    ] as const) {
+      fetchMock.mockResolvedValueOnce(Response.json({ error }, { status }))
+      await expect(streamChat(localUser, hello, limits), String(status)).rejects.toMatchObject({ code: 'request_too_large', status: 413 })
+    }
+  })
+
   it('standalone without a key throws an error that names AI_API_KEY', async () => {
     standaloneMode({ AI_API_KEY: '' })
     const err = await streamChat(localUser, hello, limits).catch((e) => e)
@@ -234,6 +282,13 @@ describe('chatJson', () => {
       response_format: { type: 'json_schema', json_schema: { name: 'quiz', strict: true, schema } },
       max_completion_tokens: 300,
     })
+  })
+
+  it('asks the portal for the model that the app names', async () => {
+    portalMode()
+    answers({ message: { content: '{"question":"1+1?","answer":2}' } })
+    await ask({ model: 'gpt-6-luna' })
+    expect(sentBody().model).toBe('gpt-6-luna')
   })
 
   it.each([

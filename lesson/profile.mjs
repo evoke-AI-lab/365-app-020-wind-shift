@@ -22,11 +22,12 @@ export function workbook(day,first,parse) {
     if(!bounded(encode(value)))return false
     return book.set('all',value)
   }
-  function open(value){
+  function open(value,fromFile=true){
     const revision=book.revision()
-    return book.open(JSON.stringify({format:'DD365-Work',version:1,key:day,data:{all:read(encode(value))}}),revision)
+    return book.open(JSON.stringify({format:'DD365-Work',version:1,key:day,data:{all:read(encode(value))}}),revision,fromFile)
   }
   return {
+    text:()=>encode(body()),
     remember,read,open,dirty:book.dirty,canUndo:book.canUndo,canRedo:book.canRedo,
     revision:book.revision,undo:()=>book.undo()?body():null,redo:()=>book.redo()?body():null,
     request:()=>({text:encode(body()),confirm:book.request().confirm})

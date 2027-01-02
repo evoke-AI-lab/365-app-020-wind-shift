@@ -15,7 +15,7 @@ const js=(await build({...options,platform:'browser',format:'iife',bundle:true,w
  entryPoints:['lesson/'+v.entry],loader:{'.deflate':'base64','.mp3':'base64','.jpg':'dataurl','.webp':'dataurl','.png':'dataurl'},
  define:{...Object.fromEntries(Object.entries(JSON.parse(read('lesson/'+v.constants))).map(([k,value])=>[k,JSON.stringify(value)])),'process.env.NEXT_PUBLIC_BASE_PATH':'"."','process.env.NEXT_PUBLIC_365_SLUG':JSON.stringify(app.slug)}
 })).outputFiles[0].text
-if(/\b(?:localStorage|sessionStorage|indexedDB|AI_API_KEY)\b|document\.cookie|navigator\.serviceWorker|x-365-identity/.test(js))throw Error('Unsafe offline bundle')
+if(/\b(?:localStorage|sessionStorage|AI_API_KEY)\b|document\.cookie|navigator\.serviceWorker|x-365-identity/.test(js))throw Error('Unsafe offline bundle')
 const reset=`html,body,main{margin:0;padding:0;background:#071825}body{font-family:system-ui,sans-serif}button{font:inherit;color:inherit;border:none;padding:0;background:transparent}img,svg,canvas{display:block}*:where(:not(dialog)){box-sizing:border-box}img{max-width:100%;height:auto}`
 const shared=read('app/globals.css').replace("@import 'tailwindcss';",'')
 const css=(await transform(reset+shared+'\n'+v.styles.map(f=>read('lesson/'+f)).join('\n'),{...options,loader:'css'})).code

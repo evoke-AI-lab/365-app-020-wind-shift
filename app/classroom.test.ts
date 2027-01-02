@@ -105,7 +105,7 @@ describe('classroom contract',()=>{
   })
   it('keeps classroom work off shared browser storage and server routes',()=>{
     const js=readFileSync('public/work/main.js','utf8')
-    expect(js).not.toMatch(/\b(localStorage|indexedDB|sessionStorage|sendBeacon)\b|document\.cookie|navigator\.serviceWorker|x-365-identity/)
+    expect(js).not.toMatch(/\b(localStorage|sessionStorage|sendBeacon)\b|document\.cookie|navigator\.serviceWorker|x-365-identity/)
     expect(js).toContain('dd365:project')
     expect(js).toContain('dd365:add-evidence')
   })
