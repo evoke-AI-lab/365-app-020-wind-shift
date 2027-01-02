@@ -1,3 +1,4 @@
+import { keeps, keptChanged, isKept, onKept } from '../../../kept.mjs'
 import { classroomTexts } from '../../../../lib/subject.ts'
 import { activity as lessonProfile } from '../../../../lib/i18n.ts'
 import { workbook,maxBytes } from '../../../profile.mjs'
@@ -26,6 +27,7 @@ export function touchWork(){
   if(diary.remember(next)){
     receipt=null
     latest=stamp
+    keptChanged()
     announce()
   }
 }
@@ -39,7 +41,7 @@ function updateButtons(){
 function announce(){
   updateButtons()
   window.dispatchEvent(new CustomEvent('dd365:project',{cancelable:true,
-    detail:{channel:'project',dirty:diary.dirty(),confirm:receipt}}))
+    detail:{channel:'project',dirty:diary.dirty()&&!isKept(),confirm:receipt}}))
 }
 function scheduleRemember(ev){
   if(populating||(!home.contains(ev.target)&&!sheet.contains(ev.target)))return
@@ -50,16 +52,17 @@ function scheduleRemember(ev){
   // Sample after dispatch, once both event phases have completed.
   clearTimeout(cycle);cycle=setTimeout(touchWork,0)
 }
-function restore(value,historyStep=false){
+function restore(value,historyStep=false,fromFile=true){
   if(!value)return
   tour.stop()
   populating=true
   try{
     const keep=selected, start=spec.load(structuredClone(value),historyStep)||spec.start
     show(historyStep&&spec.tabs().some(([code])=>code===keep)?keep:start)
-    if(!historyStep)diary.open(spec.save())
+    if(!historyStep)diary.open(spec.save(),fromFile)
     latest=JSON.stringify(spec.save())
     receipt=null
+    keptChanged()
   } finally {populating=false;announce()}
 }
 function rewind(kind){
@@ -369,6 +372,17 @@ export function run(activity) {
   diary=workbook(day,first,s=>spec.validate(s))
   const stepLabel=()=>lessonProfile.tasks.find(x=>x.code===page())||lessonProfile.tasks[0]
   tour=makeTour({home,task:stepLabel,en,esc,page})
+  // Keep only the validated workbook. Response cards and exported media have their own flows.
+  keeps('investigation', {
+    data() {
+      if (latest !== JSON.stringify(spec.save())) throw Error('Edit not committed')
+      return JSON.parse(diary.text())
+    },
+    read: (value) => diary.read(JSON.stringify(value)),
+    begun: () => diary.revision() > 0 || latest !== JSON.stringify(spec.save()) || !!spec.hasLocalWork?.(),
+    put: (value) => restore(value, false, false),
+  })
+  onKept(announce)
   for(const event of ['input','change','pointerup','keyup','click','focusout'])
     document.addEventListener(event,scheduleRemember,true)
   window.addEventListener('beforeunload',touchWork,true)
